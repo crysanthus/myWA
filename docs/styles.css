@@ -450,6 +450,108 @@ pre {
   color: var(--muted);
 }
 
+/* Direct Download Cards (3-row Subgrid alignment) */
+.downloads-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-block-end: 1rem;
+}
+
+.download-card {
+  grid-row: span 3;
+  display: grid;
+  /* Same-cascade fallback before subgrid. */
+  grid-template-rows: auto 1fr auto;
+  grid-template-rows: subgrid;
+  row-gap: 0.75rem;
+  padding: 1.25rem;
+  border-radius: 18px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.05);
+}
+
+.download-card.is-recommended {
+  border-color: var(--accent);
+  background: light-dark(#f4fbf7, #16261f);
+}
+
+.download-card > header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 0.7rem;
+  align-items: center;
+}
+
+.os-icon {
+  grid-row: span 2;
+  display: block;
+  flex: none;
+  color: var(--accent);
+}
+
+.dl-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.dl-title-row h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.os-badge {
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--warm);
+  border: 1px solid var(--warm-border);
+  color: var(--text);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.dl-sub {
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.download-card > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.download-card > footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-self: end;
+}
+
+.dl-btn {
+  inline-size: 100%;
+  justify-content: center;
+}
+
+.dl-size {
+  font-weight: 600;
+  opacity: 0.85;
+  font-size: 0.82em;
+}
+
+.downloads-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  align-items: center;
+  gap: 0.65rem;
+  margin-block-end: 1.25rem;
+}
+
 /* Install Tabs & Code Boxes */
 .install-card {
   padding: clamp(1.1rem, 2.5vw, 1.75rem);
