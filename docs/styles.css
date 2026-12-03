@@ -493,9 +493,9 @@ pre {
   border-spacing: 0;
   font-size: 0.9rem;
   text-align: start;
-  --label-2: "Format";
+  --label-2: "Type";
   --label-3: "File";
-  --label-4: "Includes";
+  --label-4: "Best For";
   --label-5: "Size";
   --label-6: "Download";
 }
@@ -757,31 +757,68 @@ pre {
   color: var(--accent-ink);
 }
 
-.code-wrap {
-  position: relative;
+.howto-heading {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
 }
 
-.code-block {
+.howto-steps {
   margin: 0;
-  padding: 1rem 4.2rem 1rem 1rem;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  overflow-x: auto;
-  font-size: 0.88rem;
-  line-height: 1.55;
+  padding-inline-start: 1.35rem;
+  display: grid;
+  gap: 0.55rem;
+  color: var(--text);
+  font-size: 0.96rem;
 }
 
-.copy-btn {
-  position: absolute;
-  inset-block-start: 0.6rem;
-  inset-inline-end: 0.6rem;
+.howto-steps li::marker {
+  color: var(--accent);
+  font-weight: 800;
 }
 
 .install-notes {
-  margin: 0.9rem 0 0;
+  margin: 1rem 0 0;
   color: var(--muted);
   font-size: 0.9rem;
+}
+
+/* Frequently Asked Questions Accordion */
+.faq-list {
+  display: grid;
+  gap: 0.65rem;
+  margin-block-start: 1.25rem;
+}
+
+.faq-item {
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.faq-item[open] {
+  border-color: var(--accent);
+  background: light-dark(#f8fcfa, #16241d);
+}
+
+.faq-item summary {
+  padding: 0.9rem 1.15rem;
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.faq-item summary:hover,
+.faq-item summary:focus-visible {
+  color: var(--accent);
+}
+
+.faq-item p {
+  margin: 0;
+  padding: 0 1.15rem 0.95rem;
+  color: var(--muted);
+  font-size: 0.92rem;
 }
 
 /* Chocolate Support Banner & Footer */

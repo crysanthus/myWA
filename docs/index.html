@@ -2,15 +2,72 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>myWA — Personal WhatsApp Daily Greeting Sender</title>
-  <meta name="description" content="Lightweight ~19 MB pure-Go desktop-web app for personalized daily WhatsApp greetings with human pacing, Gemini AI artwork, and 100% local privacy.">
+  <title>myWA — Free Personal WhatsApp Daily Greeting App for Windows, Mac &amp; Linux</title>
+  <meta name="description" content="Send warm, personalized daily WhatsApp morning greetings and AI sunrise cards to family and friends from your own computer. 100% free, private, and easy to use.">
+  <meta name="keywords" content="myWA, WhatsApp daily greetings, good morning WhatsApp app, personalized WhatsApp messages, family greeting sender, private WhatsApp desktop app, Windows, Mac, Linux">
+  <meta name="author" content="Crysanthus Silva">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://crysanthus.github.io/myWA/">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <meta name="theme-color" content="#16804b">
-  <meta property="og:title" content="myWA — Personal WhatsApp Daily Greeting Sender">
-  <meta property="og:description" content="Send warm, personalized daily WhatsApp text and image greetings from your own computer — zero cloud, pure Go, human pacing.">
-  <meta property="og:image" content="assets/mywa-cartoon-hero.png">
+  <link rel="apple-touch-icon" sizes="256x256" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#16804b" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1411" media="(prefers-color-scheme: dark)">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="myWA">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://crysanthus.github.io/myWA/">
+  <meta property="og:title" content="myWA — Warm Daily WhatsApp Greetings, Sent Like a Human">
+  <meta property="og:description" content="Send personalized daily WhatsApp greetings and AI sunrise cards to family and friends right from your own computer. 100% free, private, and no cloud required.">
+  <meta property="og:image" content="https://crysanthus.github.io/myWA/assets/mywa-cartoon-hero.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta property="og:image:alt" content="Cartoon illustration of myWA sending warm daily WhatsApp greetings and sunrise cards to family and friends">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="myWA — Warm Daily WhatsApp Greetings, Sent Like a Human">
+  <meta name="twitter:description" content="Send personalized daily WhatsApp greetings and AI sunrise cards to family and friends right from your own computer. Free, private, for Windows, Mac &amp; Linux.">
+  <meta name="twitter:image" content="https://crysanthus.github.io/myWA/assets/mywa-cartoon-hero.png">
+  <meta name="twitter:image:alt" content="Cartoon illustration of myWA sending warm daily WhatsApp greetings and sunrise cards to family and friends">
+
+  <!-- Structured Data for Search Engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "myWA",
+    "description": "Free, private desktop app for sending personalized daily WhatsApp morning greetings and AI sunrise cards to family and friends at a gentle, natural pace.",
+    "applicationCategory": "CommunicationApplication",
+    "operatingSystem": "Windows, macOS, Linux",
+    "softwareVersion": "1.0.1",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "url": "https://crysanthus.github.io/myWA/",
+    "downloadUrl": "https://github.com/crysanthus/myWA/releases/latest",
+    "image": "https://crysanthus.github.io/myWA/assets/mywa-cartoon-hero.png",
+    "screenshot": [
+      "https://crysanthus.github.io/myWA/screenshots/compose-dark.png",
+      "https://crysanthus.github.io/myWA/screenshots/lists-light.png",
+      "https://crysanthus.github.io/myWA/screenshots/help-brochure.png"
+    ],
+    "license": "https://github.com/crysanthus/myWA/blob/main/LICENSE",
+    "author": {
+      "@type": "Person",
+      "name": "Crysanthus Silva",
+      "email": "crysanthus@gmail.com"
+    }
+  }
+  </script>
+
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -21,13 +78,13 @@
         <span>my<span class="brand-wa">WA</span></span>
       </a>
       <nav class="nav-links" aria-label="Page sections">
-        <a href="#brochure">Brochure</a>
+        <a href="#brochure">How It Works</a>
         <a href="#features">Features</a>
         <a href="#screenshots">Screenshots</a>
         <a href="#download">Download</a>
       </nav>
       <div class="nav-actions">
-        <a class="btn btn-sm" href="https://github.com/crysanthus/myWA" target="_blank" rel="noreferrer">GitHub</a>
+        <a class="btn btn-sm" href="https://github.com/crysanthus/myWA#readme" target="_blank" rel="noreferrer">GitHub &amp; Docs</a>
         <a class="btn btn-sm btn-choco" href="https://www.paypal.com/donate/?business=A6ARG7UGPSFD2&amp;no_recurring=0&amp;item_name=Buy+me+a+Dark+Chocolate+Bar+for+myWA%21&amp;currency_code=USD" target="_blank" rel="noreferrer">
           <img src="assets/dark-chocolate.svg" alt="" width="20" height="20">
           Dark Chocolate
@@ -41,22 +98,21 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">Portable Pure Go &middot; 100% Local &middot; MIT Open Source</span>
+          <span class="eyebrow">100% Free &middot; Private on Your Computer &middot; No Sign-Up Needed</span>
           <h1>Warm daily WhatsApp greetings, sent like a human.</h1>
           <p class="hero-lead">
-            <strong>myWA</strong> runs locally in a single <strong>~19&nbsp;MB</strong> executable with zero cloud servers or tracking. Pair via QR once, customize <code>{{name}}</code> and spintax openers, attach a Gemini AI sunrise card, and send at gentle human intervals.
+            <strong>myWA</strong> is a tiny, free app that runs right on your own computer &mdash; no cloud servers, no subscriptions, and no tracking. Connect your WhatsApp once by scanning a QR code, personalize messages with each person&rsquo;s name, attach a fresh morning picture, and send at a gentle, natural pace.
           </p>
           <div class="hero-ctas">
-            <a id="hero-download-btn" class="btn btn-primary" href="https://github.com/crysanthus/myWA/releases/latest/download/mywa-windows-amd64.zip">Download for Windows</a>
-            <a class="btn" href="#download">All Downloads &amp; Install</a>
-            <a class="btn" href="#brochure">View Cartoon Brochure</a>
-            <a class="btn" href="https://github.com/crysanthus/myWA" target="_blank" rel="noreferrer">View on GitHub</a>
+            <a id="hero-download-btn" class="btn btn-primary" data-download-for="mywa-windows-amd64.zip" href="https://github.com/crysanthus/myWA/releases/latest/download/mywa-windows-amd64.zip">Download for Windows</a>
+            <a class="btn" href="#download">All Downloads</a>
+            <a class="btn" href="#brochure">See How It Works</a>
           </div>
           <div class="spec-pills">
-            <span class="pill">~19 MB Single Binary</span>
-            <span class="pill">Pure Go SQLite</span>
-            <span class="pill">WhatsApp Linked Device</span>
-            <span class="pill">Linux &middot; Windows &middot; macOS</span>
+            <span class="pill">Tiny &amp; Fast (~19 MB)</span>
+            <span class="pill">100% Private on Your PC</span>
+            <span class="pill">Links Like WhatsApp Web</span>
+            <span class="pill">Windows &middot; Mac &middot; Linux</span>
           </div>
         </div>
         <div class="hero-art">
@@ -71,13 +127,13 @@
       </div>
     </section>
 
-    <!-- HI-DEF CARTOON PROMOTIONAL BROCHURE -->
+    <!-- HOW IT WORKS & ILLUSTRATED BROCHURE -->
     <section id="brochure" class="section">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Hi-Def Cartoon Promotional Brochure</h2>
-            <p>Click the poster to inspect full resolution, or download it to share myWA with friends and contributors.</p>
+            <h2>How myWA Works in 4 Simple Steps</h2>
+            <p>Click the illustrated poster to see it full size, or download and share it with family and friends.</p>
           </div>
         </div>
 
@@ -87,12 +143,12 @@
               type="button"
               class="poster-btn"
               data-lightbox-src="assets/mywa-cartoon-brochure.png"
-              data-lightbox-title="myWA — Hi-Def Cartoon Promotional Brochure"
-              aria-label="Open full-size cartoon promotional brochure"
+              data-lightbox-title="myWA — Illustrated Overview Poster"
+              aria-label="Open full-size illustrated overview poster"
             >
               <img
                 src="assets/mywa-cartoon-brochure.png"
-                alt="High-definition cartoon promotional brochure for myWA showing Personal Greetings, AI Daily Art, Human Pacing, 100% Local & Private, and Linux, Windows, macOS support"
+                alt="Illustrated poster for myWA showing Personal Greetings, AI Daily Art, Human Pacing, 100% Local Privacy, and Windows, Mac, and Linux support"
                 width="896"
                 height="1200"
                 loading="lazy"
@@ -103,12 +159,12 @@
                 type="button"
                 class="btn btn-primary btn-sm"
                 data-lightbox-src="assets/mywa-cartoon-brochure.png"
-                data-lightbox-title="myWA — Hi-Def Cartoon Promotional Brochure"
+                data-lightbox-title="myWA — Illustrated Overview Poster"
               >
                 Zoom Full-Size
               </button>
-              <a class="btn btn-sm" href="assets/mywa-cartoon-brochure.png" download="myWA-Cartoon-Brochure.png">
-                Download Brochure (PNG)
+              <a class="btn btn-sm" href="assets/mywa-cartoon-brochure.png" download="myWA-Overview-Poster.png">
+                Download Poster
               </a>
             </div>
           </div>
@@ -117,32 +173,32 @@
             <article class="step-card reveal-card">
               <span class="step-num">1</span>
               <div>
-                <h3>Pair Once as a Linked Device</h3>
-                <p>Scan the QR code in <strong>Settings</strong> using native <code>whatsmeow</code>. No fragile browser automation, no DOM breakage, plus a live Protocol Trace viewer and <code>--debug</code> flag when you want to verify 2-tick delivery receipts.</p>
+                <h3>Connect WhatsApp in Seconds</h3>
+                <p>Scan a QR code in <strong>Settings</strong> just like WhatsApp Web. No extra accounts, no passwords, and no browser extensions to install.</p>
               </div>
             </article>
 
             <article class="step-card reveal-card">
               <span class="step-num">2</span>
               <div>
-                <h3>Curate Warm Personal Lists</h3>
-                <p>Organize Family, Friends, and Work lists with cached WhatsApp profile avatars, multi-search contact picking, CSV import/export, and custom <code>{{name}}</code> salutations like <em>"Amma"</em> or <em>"Dr. Rao"</em>.</p>
+                <h3>Create Your Family &amp; Friends Lists</h3>
+                <p>Group contacts into Family, Friends, or Colleagues, see their profile photos, bring in names from a spreadsheet, and set warm personal nicknames like <em>&ldquo;Amma&rdquo;</em> or <em>&ldquo;Dr. Rao&rdquo;</em>.</p>
               </div>
             </article>
 
             <article class="step-card reveal-card">
               <span class="step-num">3</span>
               <div>
-                <h3>Compose with AI Art, Markdown &amp; Spintax</h3>
-                <p>Use <code>{Good morning|Happy {{day}}|Warm wishes} {{name}}!</code>, WhatsApp formatting (<code>*bold*</code>, <code>_italic_</code>, <code>~strike~</code>), an emoji popover, and Gemini AI daily art or <code>Ctrl+V</code> paste (auto-normalized to WhatsApp JPEG).</p>
+                <h3>Personalize Messages &amp; Add Morning Art</h3>
+                <p>Automatically greet everyone by name, vary your opening lines so messages never feel repetitive, style text with bold or emojis, and create a fresh daily sunrise card with AI or paste any photo.</p>
               </div>
             </article>
 
             <article class="step-card reveal-card">
               <span class="step-num">4</span>
               <div>
-                <h3>Send Calmly with Human Pacing</h3>
-                <p>Randomized inter-message delays (<code>18–45s</code>), batch cool-down pauses (<code>2–4m</code> every 10 sends), live Pause/Resume/Abort queue tracking, duplicate-today protection, and automatic shutdown when you close the browser tab.</p>
+                <h3>Schedule &amp; Send at a Natural Pace</h3>
+                <p>Send right away or pick a start time. myWA pauses naturally between messages, takes short breaks along the way, warns you if you already greeted someone today, and closes cleanly when you finish.</p>
               </div>
             </article>
           </div>
@@ -155,46 +211,46 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Built for Privacy, Portability &amp; Reliability</h2>
-            <p>Everything lives in one self-contained Go binary and a single portable <code>./data/</code> folder next to it.</p>
+            <h2>Simple, Warm, and Completely Private</h2>
+            <p>Made for everyday mornings &mdash; no complicated setup, no monthly fees, and your data never leaves your computer.</p>
           </div>
         </div>
 
         <div class="features-grid">
           <article class="feature-card reveal-card">
             <div class="feature-badge" aria-hidden="true">&#x1F517;</div>
-            <h3>Native Protocol + Trace Viewer</h3>
-            <p>Powered by <code>whatsmeow</code> with reporting tokens, persistent retry store, delivery receipt logging (<code>✓✓</code>), and an optional <code>--debug</code> / Settings trace panel.</p>
+            <h3>Direct WhatsApp Connection</h3>
+            <p>Links directly to your phone like WhatsApp Web and shows real delivery checkmarks (&#x2713;&#x2713;) without fragile browser workarounds.</p>
           </article>
 
           <article class="feature-card reveal-card">
             <div class="feature-badge" aria-hidden="true">&#x1F465;</div>
-            <h3>Multi-Search Picker &amp; Avatars</h3>
-            <p>Search multiple contacts or groups without losing checked selections, preview cached profile photos locally, and edit per-recipient salutations.</p>
+            <h3>Easy Contact Lists &amp; Photos</h3>
+            <p>Search across contacts and groups without losing your picks, view profile photos at a glance, and customize personal nicknames.</p>
           </article>
 
           <article class="feature-card reveal-card">
             <div class="feature-badge" aria-hidden="true">&#x2728;</div>
-            <h3>Spintax, Markdown &amp; Emojis</h3>
-            <p>Rotate natural openers per contact, apply WhatsApp Markdown shortcuts (<code>Ctrl+B</code> / <code>Ctrl+I</code>), and insert frequent emojis from a lightweight popover.</p>
+            <h3>Personal Touch &amp; Fresh Greetings</h3>
+            <p>Inserts each person&rsquo;s name automatically, mixes up cheerful openers so messages feel genuine, and adds bold, italics, and emojis easily.</p>
           </article>
 
           <article class="feature-card reveal-card">
             <div class="feature-badge" aria-hidden="true">&#x1F3A8;</div>
-            <h3>Gemini Daily Art &amp; Auto JPEG</h3>
-            <p>Generate one sunlit illustration per day with Google AI Studio or paste any WebP/PNG with <code>Ctrl+V</code> — automatically converted to WhatsApp-safe JPEG.</p>
+            <h3>AI Sunrise Cards &amp; Instant Photos</h3>
+            <p>Create a brand-new morning greeting card each day with Google Gemini, or simply copy and paste any picture you already have.</p>
           </article>
 
           <article class="feature-card reveal-card">
             <div class="feature-badge" aria-hidden="true">&#x1F6E1;&#xFE0F;</div>
-            <h3>Human Pacing &amp; Daily Guard</h3>
-            <p>Simulated typing indicator, randomized delays, batch cool-down pauses, and automatic "already sent today" flags help keep mornings safe and natural.</p>
+            <h3>Gentle Pacing &amp; Duplicate Guard</h3>
+            <p>Waits naturally between messages, lets you pause or resume anytime, and warns you before messaging the same person twice in one day.</p>
           </article>
 
           <article class="feature-card reveal-card">
             <div class="feature-badge" aria-hidden="true">&#x1F512;</div>
-            <h3>Zero Cloud &middot; 127.0.0.1 Only</h3>
-            <p>Binds strictly to loopback with a per-run CSRF token, pure-Go SQLite storage, persistent Compose drafts, and automatic process exit on tab close.</p>
+            <h3>100% Private &mdash; Zero Cloud</h3>
+            <p>Your contacts, drafts, and history stay in one small folder right on your own computer. No external servers, no ads, and no tracking.</p>
           </article>
         </div>
       </div>
@@ -205,8 +261,8 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Inside the App</h2>
-            <p>Clean dark and light modes embedded straight inside the executable — click any screen to enlarge.</p>
+            <h2>See Inside the App</h2>
+            <p>Includes both Dark and Light themes right out of the box &mdash; click any screen to enlarge.</p>
           </div>
         </div>
 
@@ -216,14 +272,14 @@
               type="button"
               class="shot-btn"
               data-lightbox-src="screenshots/compose-dark.png"
-              data-lightbox-title="Compose &amp; Send (Dark Mode)"
-              aria-label="Enlarge Compose and Send dark mode screenshot"
+              data-lightbox-title="Write &amp; Preview Screen (Dark Theme)"
+              aria-label="Enlarge Write and Preview screen in Dark Theme"
             >
-              <img src="screenshots/compose-dark.png" alt="myWA Compose and Send screen in Dark Mode" width="1024" height="716" loading="lazy">
+              <img src="screenshots/compose-dark.png" alt="myWA Write and Preview screen in Dark Theme showing morning greeting card and message preview" width="1024" height="716" loading="lazy">
             </button>
             <figcaption>
-              <strong>Compose &amp; Send (Dark Mode)</strong>
-              <span>Collapsible cards, Gemini AI art, spintax, Markdown &amp; preview</span>
+              <strong>Write &amp; Preview (Dark Theme)</strong>
+              <span>Greeting editor, AI morning art, scheduling &amp; WhatsApp-style preview</span>
             </figcaption>
           </figure>
 
@@ -232,14 +288,14 @@
               type="button"
               class="shot-btn"
               data-lightbox-src="screenshots/lists-light.png"
-              data-lightbox-title="Lists &amp; Contacts (Light Mode)"
-              aria-label="Enlarge Lists and Contacts light mode screenshot"
+              data-lightbox-title="Contact Lists Screen (Light Theme)"
+              aria-label="Enlarge Contact Lists screen in Light Theme"
             >
-              <img src="screenshots/lists-light.png" alt="myWA Lists and Contacts screen in Light Mode" width="1024" height="640" loading="lazy">
+              <img src="screenshots/lists-light.png" alt="myWA Contact Lists screen in Light Theme showing profile photos and custom nicknames" width="1024" height="640" loading="lazy">
             </button>
             <figcaption>
-              <strong>Lists &amp; Contacts (Light Mode)</strong>
-              <span>Cached contact avatars, custom <code>{{name}}</code> salutations &amp; CSV sync</span>
+              <strong>Contact Lists (Light Theme)</strong>
+              <span>Profile photos, custom nicknames &amp; easy spreadsheet import</span>
             </figcaption>
           </figure>
 
@@ -248,43 +304,43 @@
               type="button"
               class="shot-btn"
               data-lightbox-src="screenshots/help-brochure.png"
-              data-lightbox-title="Built-in Quick Guide &amp; Help Brochure"
-              aria-label="Enlarge built-in Help Brochure modal screenshot"
+              data-lightbox-title="Built-in Quick Guide"
+              aria-label="Enlarge built-in Quick Guide screenshot"
             >
-              <img src="screenshots/help-brochure.png" alt="myWA built-in Quick Guide and Help Brochure modal" width="1024" height="640" loading="lazy">
+              <img src="screenshots/help-brochure.png" alt="myWA built-in Quick Guide accessible from the top menu" width="1024" height="640" loading="lazy">
             </button>
             <figcaption>
               <strong>Built-in Quick Guide</strong>
-              <span>Instant setup brochure accessible right from the app top bar</span>
+              <span>Friendly step-by-step guide ready anytime inside the app</span>
             </figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- DOWNLOAD & INSTALL -->
+    <!-- DOWNLOAD & SETUP -->
     <section id="download" class="section">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Download &amp; Quick Install</h2>
-            <p>Pure Go (<code>CGO_ENABLED=0</code>) — download the standalone Windows <code>.exe</code>, full installer archives, or SHA-256 checksums directly below.</p>
+            <h2>Download myWA</h2>
+            <p>Choose the download that matches your computer. Everything runs locally &mdash; nothing extra to install.</p>
           </div>
           <div class="release-head-actions">
-            <span id="release-meta" class="pill">Latest release &middot; Direct downloads</span>
-            <a id="all-releases-link" class="btn btn-sm" href="https://github.com/crysanthus/myWA/releases" target="_blank" rel="noreferrer">All Releases</a>
+            <span id="release-meta" class="pill">Latest Version &middot; Free Download</span>
+            <a id="all-releases-link" class="btn btn-sm" href="https://github.com/crysanthus/myWA/releases" target="_blank" rel="noreferrer">All Versions</a>
           </div>
         </div>
 
         <div tabindex="0" role="region" aria-labelledby="downloads-table-caption" class="table-wrapper reveal-card">
           <table class="downloads-table">
-            <caption id="downloads-table-caption" class="sr-only">myWA direct release downloads by platform, format, file name, contents, and file size</caption>
+            <caption id="downloads-table-caption" class="sr-only">myWA free downloads by computer type, file format, file name, best use, and file size</caption>
             <thead>
               <tr>
-                <th scope="col">Platform</th>
-                <th scope="col">Format</th>
+                <th scope="col">Computer</th>
+                <th scope="col">Type</th>
                 <th scope="col">File</th>
-                <th scope="col">Includes / Notes</th>
+                <th scope="col">Best For</th>
                 <th scope="col" class="col-size">Size</th>
                 <th scope="col" class="col-action">Download</th>
               </tr>
@@ -297,16 +353,16 @@
                       <path d="M3 4.4 10.9 3.3v7.8H3V4.4Zm8.9-1.2L21 2v9.1h-9.1V3.2ZM3 12.1h7.9v7.8L3 18.8v-6.7Zm8.9 0H21v9.1l-9.1-1.3v-7.8Z"/>
                     </svg>
                     <span>Windows</span>
-                    <span class="arch-tag">x64</span>
+                    <span class="arch-tag">Standard PC</span>
                     <span class="os-badge" data-rec-badge>Recommended</span>
                   </div>
                 </th>
                 <td><span class="fmt-pill fmt-zip">ZIP</span></td>
                 <td><code class="dl-filename">mywa-windows-amd64.zip</code></td>
-                <td>GUI <code>.exe</code> + Start Menu &amp; Desktop installer (<code>Install-myWA-Windows.bat</code>) + Uninstaller</td>
+                <td>Best for most Windows users &mdash; includes the app plus easy Start Menu &amp; Desktop shortcut installer</td>
                 <td class="col-size" data-size-for="mywa-windows-amd64.zip">~7.4 MB</td>
                 <td class="col-action">
-                  <a class="btn btn-sm btn-primary dl-table-btn" href="https://github.com/crysanthus/myWA/releases/latest/download/mywa-windows-amd64.zip" aria-label="Download mywa-windows-amd64.zip">Download</a>
+                  <a class="btn btn-sm btn-primary dl-table-btn" data-download-for="mywa-windows-amd64.zip" href="https://github.com/crysanthus/myWA/releases/latest/download/mywa-windows-amd64.zip" aria-label="Download mywa-windows-amd64.zip">Download</a>
                 </td>
               </tr>
 
@@ -317,15 +373,15 @@
                       <path d="M3 4.4 10.9 3.3v7.8H3V4.4Zm8.9-1.2L21 2v9.1h-9.1V3.2ZM3 12.1h7.9v7.8L3 18.8v-6.7Zm8.9 0H21v9.1l-9.1-1.3v-7.8Z"/>
                     </svg>
                     <span>Windows</span>
-                    <span class="arch-tag">x64 Portable</span>
+                    <span class="arch-tag">Portable</span>
                   </div>
                 </th>
                 <td><span class="fmt-pill fmt-exe">EXE</span></td>
                 <td><code class="dl-filename">mywa-windows-amd64.exe</code></td>
-                <td>Standalone GUI executable &mdash; double-click to run directly, no unzip needed</td>
-                <td class="col-size" data-size-for="mywa-windows-amd64.exe">~19 MB</td>
+                <td>Single-file app &mdash; double-click to run right away with no unzipping or setup</td>
+                <td class="col-size" data-size-for="mywa-windows-amd64.exe">~19.4 MB</td>
                 <td class="col-action">
-                  <a class="btn btn-sm dl-table-btn" href="https://github.com/crysanthus/myWA/releases/latest/download/mywa-windows-amd64.exe" aria-label="Download mywa-windows-amd64.exe">Download</a>
+                  <a class="btn btn-sm dl-table-btn" data-download-for="mywa-windows-amd64.exe" href="https://github.com/crysanthus/myWA/releases/latest/download/mywa-windows-amd64.exe" aria-label="Download mywa-windows-amd64.exe">Download</a>
                 </td>
               </tr>
 
@@ -336,17 +392,17 @@
                       <rect x="3" y="4" width="18" height="12" rx="2"/>
                       <path d="M2 20h20"/>
                     </svg>
-                    <span>macOS</span>
-                    <span class="arch-tag">Apple Silicon</span>
+                    <span>Mac</span>
+                    <span class="arch-tag">M1&ndash;M4 Apple Silicon</span>
                     <span class="os-badge" data-rec-badge hidden>Recommended</span>
                   </div>
                 </th>
                 <td><span class="fmt-pill fmt-zip">ZIP</span></td>
                 <td><code class="dl-filename">mywa-macos-arm64.zip</code></td>
-                <td><code>myWA.app</code> bundle (M1&ndash;M4) + <code>install-macos.sh</code> helper</td>
+                <td>Ready-to-open myWA app for newer Macs (2020 and later)</td>
                 <td class="col-size" data-size-for="mywa-macos-arm64.zip">~6.9 MB</td>
                 <td class="col-action">
-                  <a class="btn btn-sm dl-table-btn" href="https://github.com/crysanthus/myWA/releases/latest/download/mywa-macos-arm64.zip" aria-label="Download mywa-macos-arm64.zip">Download</a>
+                  <a class="btn btn-sm dl-table-btn" data-download-for="mywa-macos-arm64.zip" href="https://github.com/crysanthus/myWA/releases/latest/download/mywa-macos-arm64.zip" aria-label="Download mywa-macos-arm64.zip">Download</a>
                 </td>
               </tr>
 
@@ -357,16 +413,16 @@
                       <rect x="3" y="4" width="18" height="12" rx="2"/>
                       <path d="M2 20h20"/>
                     </svg>
-                    <span>macOS</span>
-                    <span class="arch-tag">Intel x64</span>
+                    <span>Mac</span>
+                    <span class="arch-tag">Intel Mac</span>
                   </div>
                 </th>
                 <td><span class="fmt-pill fmt-zip">ZIP</span></td>
                 <td><code class="dl-filename">mywa-macos-amd64.zip</code></td>
-                <td><code>myWA.app</code> bundle (Intel) + <code>install-macos.sh</code> helper</td>
+                <td>Ready-to-open myWA app for older Intel-based Macs</td>
                 <td class="col-size" data-size-for="mywa-macos-amd64.zip">~7.4 MB</td>
                 <td class="col-action">
-                  <a class="btn btn-sm dl-table-btn" href="https://github.com/crysanthus/myWA/releases/latest/download/mywa-macos-amd64.zip" aria-label="Download mywa-macos-amd64.zip">Download</a>
+                  <a class="btn btn-sm dl-table-btn" data-download-for="mywa-macos-amd64.zip" href="https://github.com/crysanthus/myWA/releases/latest/download/mywa-macos-amd64.zip" aria-label="Download mywa-macos-amd64.zip">Download</a>
                 </td>
               </tr>
 
@@ -379,16 +435,16 @@
                       <path d="M13 14h4"/>
                     </svg>
                     <span>Linux</span>
-                    <span class="arch-tag">x64</span>
+                    <span class="arch-tag">Standard 64-bit</span>
                     <span class="os-badge" data-rec-badge hidden>Recommended</span>
                   </div>
                 </th>
                 <td><span class="fmt-pill fmt-tar">TAR.GZ</span></td>
                 <td><code class="dl-filename">mywa-linux-amd64.tar.gz</code></td>
-                <td>Portable binary + <code>install-linux.sh</code> desktop icon launcher</td>
+                <td>Portable app plus easy desktop menu shortcut installer</td>
                 <td class="col-size" data-size-for="mywa-linux-amd64.tar.gz">~7.3 MB</td>
                 <td class="col-action">
-                  <a class="btn btn-sm dl-table-btn" href="https://github.com/crysanthus/myWA/releases/latest/download/mywa-linux-amd64.tar.gz" aria-label="Download mywa-linux-amd64.tar.gz">Download</a>
+                  <a class="btn btn-sm dl-table-btn" data-download-for="mywa-linux-amd64.tar.gz" href="https://github.com/crysanthus/myWA/releases/latest/download/mywa-linux-amd64.tar.gz" aria-label="Download mywa-linux-amd64.tar.gz">Download</a>
                 </td>
               </tr>
 
@@ -401,15 +457,15 @@
                       <path d="M13 14h4"/>
                     </svg>
                     <span>Linux</span>
-                    <span class="arch-tag">ARM64</span>
+                    <span class="arch-tag">ARM / Raspberry Pi</span>
                   </div>
                 </th>
                 <td><span class="fmt-pill fmt-tar">TAR.GZ</span></td>
                 <td><code class="dl-filename">mywa-linux-arm64.tar.gz</code></td>
-                <td>Portable binary (Raspberry Pi / ARM64) + <code>install-linux.sh</code></td>
+                <td>Portable app for ARM computers and Raspberry Pi</td>
                 <td class="col-size" data-size-for="mywa-linux-arm64.tar.gz">~6.6 MB</td>
                 <td class="col-action">
-                  <a class="btn btn-sm dl-table-btn" href="https://github.com/crysanthus/myWA/releases/latest/download/mywa-linux-arm64.tar.gz" aria-label="Download mywa-linux-arm64.tar.gz">Download</a>
+                  <a class="btn btn-sm dl-table-btn" data-download-for="mywa-linux-arm64.tar.gz" href="https://github.com/crysanthus/myWA/releases/latest/download/mywa-linux-arm64.tar.gz" aria-label="Download mywa-linux-arm64.tar.gz">Download</a>
                 </td>
               </tr>
 
@@ -420,16 +476,16 @@
                       <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
                       <path d="m9 12 2 2 4-4"/>
                     </svg>
-                    <span>Verification</span>
-                    <span class="arch-tag">SHA-256</span>
+                    <span>Safety Check</span>
+                    <span class="arch-tag">Optional</span>
                   </div>
                 </th>
                 <td><span class="fmt-pill fmt-txt">TXT</span></td>
                 <td><code class="dl-filename">SHA256SUMS.txt</code></td>
-                <td>SHA-256 verification hashes for all release files</td>
+                <td>Optional checksum file to verify your download is genuine</td>
                 <td class="col-size" data-size-for="SHA256SUMS.txt">&lt; 1 KB</td>
                 <td class="col-action">
-                  <a class="btn btn-sm dl-table-btn" href="https://github.com/crysanthus/myWA/releases/latest/download/SHA256SUMS.txt" aria-label="Download SHA256SUMS.txt">Download</a>
+                  <a class="btn btn-sm dl-table-btn" data-download-for="SHA256SUMS.txt" href="https://github.com/crysanthus/myWA/releases/latest/download/SHA256SUMS.txt" aria-label="Download SHA256SUMS.txt">Download</a>
                 </td>
               </tr>
             </tbody>
@@ -437,28 +493,37 @@
         </div>
 
         <div id="install" class="install-card reveal-card">
-          <div class="tab-row" role="tablist" aria-label="Operating system install commands">
+          <div class="tab-row" role="tablist" aria-label="How to open myWA by computer type">
             <button type="button" class="os-tab" role="tab" aria-selected="true" data-os="windows">Windows</button>
-            <button type="button" class="os-tab" role="tab" aria-selected="false" data-os="macos">macOS</button>
+            <button type="button" class="os-tab" role="tab" aria-selected="false" data-os="macos">Mac</button>
             <button type="button" class="os-tab" role="tab" aria-selected="false" data-os="linux">Linux</button>
-            <button type="button" class="os-tab" role="tab" aria-selected="false" data-os="source">From Source</button>
           </div>
 
-          <div class="code-wrap">
-            <pre id="install-code" class="code-block"><code>:: Option A (Full Installer ZIP): Extract mywa-windows-amd64.zip &amp; double-click:
-Install-myWA-Windows.bat
-
-:: Option B (Standalone Portable EXE): Download mywa-windows-amd64.exe &amp; run directly!
-:: Stores ./data/ next to the executable with zero console window.</code></pre>
-            <button type="button" id="btn-copy-install" class="btn btn-sm copy-btn">Copy</button>
-          </div>
+          <h3 id="howto-heading" class="howto-heading">How to Open myWA on Windows</h3>
+          <ol id="howto-steps" class="howto-steps">
+            <li>If you chose the ZIP file, right-click it and click &ldquo;Extract All&rdquo; (or skip straight to step 2 if you chose the standalone app).</li>
+            <li>Double-click the installer to add Start Menu &amp; Desktop shortcuts, or double-click myWA directly to open it right away.</li>
+            <li>Your browser opens myWA automatically &mdash; scan the QR code in Settings with your phone once and you are ready to go!</li>
+          </ol>
           <p id="install-note" class="install-notes">
-            Download mywa-windows-amd64.zip for the Start Menu &amp; Desktop installer, or grab mywa-windows-amd64.exe directly to run with zero setup.
-          </p>
-          <p class="install-notes">
-            <strong>Verify &amp; First Launch:</strong> GitHub Releases include <code>SHA256SUMS.txt</code> and GitHub Build Provenance Attestations (<code>gh attestation verify &lt;archive&gt; --owner crysanthus</code>). Because releases are unsigned open-source builds, Windows SmartScreen users can click <em>More info &rarr; Run anyway</em>, and macOS users can allow <code>myWA.app</code> under <em>System Settings &rarr; Privacy &amp; Security &rarr; Open Anyway</em>.
+            First time opening? Windows may show a SmartScreen notice because myWA is a free independent app &mdash; just click &ldquo;More info&rdquo; and then &ldquo;Run anyway&rdquo;.
           </p>
         </div>
+
+        <section class="faq-list reveal-card" aria-label="Common questions">
+          <details class="faq-item" name="mywa-faq">
+            <summary>Why does Windows or Mac show a security notice the first time I open myWA?</summary>
+            <p>myWA is completely free, open-source software made for personal use without paid corporate publisher certificates. On Windows, click <strong>More info &rarr; Run anyway</strong>. On Mac, Control-click <strong>myWA</strong> &rarr; <strong>Open</strong> (or allow it once under <strong>System Settings &rarr; Privacy &amp; Security &rarr; Open Anyway</strong>).</p>
+          </details>
+          <details class="faq-item" name="mywa-faq">
+            <summary>Are my WhatsApp messages or contacts uploaded anywhere?</summary>
+            <p>No. Everything stays privately on your own computer in the same folder as the app. There are no user accounts, no cloud storage, no ads, and no tracking.</p>
+          </details>
+          <details class="faq-item" name="mywa-faq">
+            <summary>Looking for technical details, source code, or developer instructions?</summary>
+            <p>All technical architecture notes, build instructions, and developer documentation live in the project&rsquo;s <a href="https://github.com/crysanthus/myWA#readme" target="_blank" rel="noreferrer">README on GitHub</a>.</p>
+          </details>
+        </section>
       </div>
     </section>
 
@@ -470,7 +535,7 @@ Install-myWA-Windows.bat
             <img src="assets/dark-chocolate.svg" alt="Happy cartoon dark chocolate bar" width="56" height="56" loading="lazy">
             <div>
               <h2>Buy me a Dark Chocolate Bar</h2>
-              <p>No subscriptions, no ads, no telemetry. If <strong>myWA</strong> brightens your mornings and saves you time, a bar of dark chocolate keeps the updates coming!</p>
+              <p>No subscriptions, no ads, no tracking. If <strong>myWA</strong> brightens your mornings and saves you time, a bar of dark chocolate keeps the updates coming!</p>
             </div>
           </div>
           <a class="btn btn-primary" href="https://www.paypal.com/donate/?business=A6ARG7UGPSFD2&amp;no_recurring=0&amp;item_name=Buy+me+a+Dark+Chocolate+Bar+for+myWA%21&amp;currency_code=USD" target="_blank" rel="noreferrer">
@@ -483,7 +548,11 @@ Install-myWA-Windows.bat
 
   <footer class="site-footer">
     <div class="container">
-      <div>&copy; 2026 <a href="mailto:crysanthus@gmail.com">crysanthus@gmail.com</a> &middot; Distributed under the <a href="https://github.com/crysanthus/myWA/blob/main/LICENSE" target="_blank" rel="noreferrer">MIT License</a></div>
+      <div>
+        &copy; 2026 <a href="mailto:crysanthus@gmail.com">crysanthus@gmail.com</a>
+        &middot; Free &amp; Open Source (<a href="https://github.com/crysanthus/myWA/blob/main/LICENSE" target="_blank" rel="noreferrer">MIT License</a>)
+        &middot; <a href="https://github.com/crysanthus/myWA#readme" target="_blank" rel="noreferrer">Technical Docs &amp; Source (README)</a>
+      </div>
       <div class="footer-warning" role="alert">
         <svg class="warning-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
@@ -491,7 +560,7 @@ Install-myWA-Windows.bat
           <path d="M12 17h.01"/>
         </svg>
         <p class="disclaimer">
-          <strong>Important WhatsApp Account Warning:</strong> <code>myWA</code> is built strictly for personal greetings to family, friends, and acquaintances who know you. Sending rapid, high-volume, or unsolicited automated messages violates WhatsApp&rsquo;s Terms of Service and can get your phone number <strong>temporarily or permanently banned</strong>. Always keep daily volumes modest and delays conservative.
+          <strong>Important WhatsApp Account Reminder:</strong> <code>myWA</code> is designed strictly for warm personal greetings to family, friends, and people who already know you. Sending large blasts or messages to strangers goes against WhatsApp&rsquo;s rules and can get your phone number blocked. Please keep your daily list small and gentle.
         </p>
       </div>
     </div>
@@ -511,22 +580,33 @@ Install-myWA-Windows.bat
   <script>
     (() => {
       const RELEASE_BASE = "https://github.com/crysanthus/myWA/releases/latest/download/";
-      const INSTALL_SNIPPETS = {
+      const HOWTO_STEPS = {
         windows: {
-          code: `:: Option A (Full Installer ZIP): Extract mywa-windows-amd64.zip & double-click:\nInstall-myWA-Windows.bat\n\n:: Option B (Standalone Portable EXE): Download mywa-windows-amd64.exe & run directly!\n:: Stores ./data/ next to the executable with zero console window.`,
-          note: "Download mywa-windows-amd64.zip for the Start Menu & Desktop installer, or grab mywa-windows-amd64.exe directly to run with zero setup."
+          heading: "How to Open myWA on Windows",
+          steps: [
+            "If you chose the ZIP file, right-click it and click \u201cExtract All\u201d (or skip straight to step 2 if you chose the standalone app).",
+            "Double-click the installer to add Start Menu & Desktop shortcuts, or double-click myWA directly to open it right away.",
+            "Your browser opens myWA automatically \u2014 scan the QR code in Settings with your phone once and you are ready to go!"
+          ],
+          note: "First time opening? Windows may show a SmartScreen notice because myWA is a free independent app \u2014 just click \u201cMore info\u201d and then \u201cRun anyway\u201d."
         },
         macos: {
-          code: `# 1. Extract the downloaded archive (use mywa-macos-amd64.zip on Intel Macs)\nunzip mywa-macos-arm64.zip\n\n# 2. Install myWA.app into ~/Applications (or pass --system for /Applications)\n./install-macos.sh`,
-          note: "Both Apple Silicon (arm64) and Intel (amd64) macOS .app bundles include AppIcon.icns. Allow in System Settings > Privacy & Security if Gatekeeper prompts."
+          heading: "How to Open myWA on Mac",
+          steps: [
+            "Double-click the downloaded ZIP file in Finder to unpack the myWA app.",
+            "Move myWA into your Applications folder (or run the included Mac setup helper).",
+            "Double-click myWA and scan the QR code in Settings with your phone to start sending morning greetings."
+          ],
+          note: "First time opening? Control-click the app and choose \u201cOpen\u201d, or allow it once in System Settings \u2192 Privacy & Security \u2192 Open Anyway."
         },
         linux: {
-          code: `# 1. Extract the downloaded archive\ntar -xzf mywa-linux-amd64.tar.gz\n\n# 2. Install desktop entry + launcher icon (~/.local/share/mywa)\n./install-linux.sh\n\n# Or run portable directly (optional --debug for trace logs):\n./mywa-linux-amd64`,
-          note: "Use --in-place with install-linux.sh to keep your existing ./data/ folder next to the extracted executable."
-        },
-        source: {
-          code: `# Requires Go 1.23+ (CGO_ENABLED=0 — no C toolchain needed)\nmake test && make vet\n\n# Build all Linux, Windows & macOS binaries + .app bundles\n./build.sh`,
-          note: "All release binaries are stripped with -trimpath -ldflags=\"-s -w\" to stay around ~19 MB."
+          heading: "How to Open myWA on Linux",
+          steps: [
+            "Extract the downloaded archive into any folder you like.",
+            "Run the included installer script to add a desktop menu icon, or double-click the app directly.",
+            "Scan the QR code in Settings with WhatsApp on your phone to connect."
+          ],
+          note: "Everything your app saves stays neatly beside it so it is easy to keep backed up or move to another computer."
         }
       };
 
@@ -536,27 +616,36 @@ Install-myWA-Windows.bat
           href: `${RELEASE_BASE}mywa-windows-amd64.zip`
         },
         macos: {
-          label: "Download for macOS (Apple Silicon)",
+          label: "Download for Mac",
           href: `${RELEASE_BASE}mywa-macos-arm64.zip`
         },
         linux: {
-          label: "Download for Linux (x64)",
+          label: "Download for Linux",
           href: `${RELEASE_BASE}mywa-linux-amd64.tar.gz`
         }
       };
 
-      const codeEl = document.querySelector("#install-code code");
+      const headingEl = document.getElementById("howto-heading");
+      const stepsEl = document.getElementById("howto-steps");
       const noteEl = document.getElementById("install-note");
       const osTabs = document.querySelectorAll(".os-tab");
 
       function selectOsTab(key) {
-        const info = INSTALL_SNIPPETS[key];
+        const info = HOWTO_STEPS[key];
         if (!info) return;
         osTabs.forEach((tab) => {
           tab.setAttribute("aria-selected", String(tab.dataset.os === key));
         });
-        codeEl.textContent = info.code;
-        noteEl.textContent = info.note;
+        if (headingEl) headingEl.textContent = info.heading;
+        if (stepsEl) {
+          stepsEl.replaceChildren();
+          for (const stepText of info.steps) {
+            const li = document.createElement("li");
+            li.textContent = stepText;
+            stepsEl.appendChild(li);
+          }
+        }
+        if (noteEl) noteEl.textContent = info.note;
       }
 
       osTabs.forEach((tab) => {
@@ -584,6 +673,7 @@ Install-myWA-Windows.bat
       if (heroDownloadBtn && heroTarget) {
         heroDownloadBtn.href = heroTarget.href;
         heroDownloadBtn.textContent = heroTarget.label;
+        heroDownloadBtn.dataset.downloadFor = heroTarget.href.slice(RELEASE_BASE.length);
       }
 
       document.querySelectorAll("tr[data-primary-os]").forEach((row) => {
@@ -612,7 +702,7 @@ Install-myWA-Windows.bat
 
           const metaEl = document.getElementById("release-meta");
           if (metaEl && typeof release.tag_name === "string" && release.tag_name) {
-            let label = `Latest: ${release.tag_name}`;
+            let label = `Latest Version: ${release.tag_name}`;
             if (typeof release.published_at === "string") {
               const dt = new Date(release.published_at);
               if (!Number.isNaN(dt.getTime())) {
@@ -634,9 +724,15 @@ Install-myWA-Windows.bat
 
           if (Array.isArray(release.assets)) {
             const sizeByName = new Map();
+            const urlByName = new Map();
             for (const asset of release.assets) {
-              if (asset && typeof asset.name === "string" && typeof asset.size === "number") {
-                sizeByName.set(asset.name, asset.size);
+              if (!asset || typeof asset.name !== "string") continue;
+              if (typeof asset.size === "number") sizeByName.set(asset.name, asset.size);
+              if (
+                typeof asset.browser_download_url === "string" &&
+                asset.browser_download_url.startsWith("https://github.com/crysanthus/myWA/releases/download/")
+              ) {
+                urlByName.set(asset.name, asset.browser_download_url);
               }
             }
             document.querySelectorAll("[data-size-for]").forEach((el) => {
@@ -645,21 +741,16 @@ Install-myWA-Windows.bat
                 el.textContent = formatBytes(bytes);
               }
             });
+            document.querySelectorAll("[data-download-for]").forEach((el) => {
+              const directUrl = urlByName.get(el.dataset.downloadFor);
+              if (directUrl) el.href = directUrl;
+            });
           }
         } catch (_) {
           // Silent fallback to static /releases/latest/download/ links
         }
       }
       loadLatestReleaseMetadata();
-
-      const copyBtn = document.getElementById("btn-copy-install");
-      copyBtn.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(codeEl.textContent || "");
-          copyBtn.textContent = "Copied!";
-          setTimeout(() => { copyBtn.textContent = "Copy"; }, 1600);
-        } catch (_) {}
-      });
 
       // Lightbox Dialog with Safari closedby="any" fallback
       const dialog = document.getElementById("lightbox-dialog");

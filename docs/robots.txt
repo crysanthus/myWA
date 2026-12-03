@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://crysanthus.github.io/myWA/sitemap.xml
