@@ -1,0 +1,11 @@
+# Data & databases (portable mode)
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Build artifacts
+dist/
+/mywa
+/mywa.exe
+*.log

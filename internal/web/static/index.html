@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark";
+    } catch (_) {}
+  </script>
+  <title>myWA — Personal WhatsApp Daily Greetings</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="theme-color" content="#16804b">
+  <link rel="stylesheet" href="/styles.css">
+  <meta name="mywa-token" content="__MYWA_CSRF_TOKEN__">
+</head>
+<body>
+  <!-- Inline SVG Sprite (~4 KB, zero external requests) -->
+  <svg hidden aria-hidden="true">
+    <symbol id="ic-compose" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+    <symbol id="ic-lists" viewBox="0 0 24 24"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></symbol>
+    <symbol id="ic-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="ic-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></symbol>
+    <symbol id="ic-power" viewBox="0 0 24 24"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></symbol>
+    <symbol id="ic-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></symbol>
+    <symbol id="ic-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></symbol>
+    <symbol id="ic-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></symbol>
+    <symbol id="ic-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></symbol>
+    <symbol id="ic-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="ic-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></symbol>
+    <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="ic-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="ic-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+    <symbol id="ic-play" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></symbol>
+    <symbol id="ic-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+    <symbol id="ic-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="ic-check-all" viewBox="0 0 24 24"><path d="m18 6-10 10-4-4"/><path d="m22 10-7.5 7.5L13 16"/></symbol>
+    <symbol id="ic-filter" viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></symbol>
+    <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></symbol>
+    <symbol id="ic-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="ic-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+    <symbol id="ic-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+    <symbol id="ic-edit" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></symbol>
+    <symbol id="ic-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></symbol>
+    <symbol id="ic-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+    <symbol id="ic-unlink" viewBox="0 0 24 24"><path d="m18.84 12.25 1.72-1.71a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="m5.17 11.75-1.71 1.71a5 5 0 0 0 7.07 7.07l1.71-1.71"/><line x1="2" y1="2" x2="22" y2="22"/></symbol>
+    <symbol id="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="ic-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="ic-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></symbol>
+    <symbol id="ic-sliders" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></symbol>
+    <symbol id="ic-paperclip" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+    <symbol id="ic-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+    <symbol id="ic-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="ic-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></symbol>
+    <symbol id="ic-bold" viewBox="0 0 24 24"><path d="M6 4h8a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/><path d="M6 12h9a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/></symbol>
+    <symbol id="ic-italic" viewBox="0 0 24 24"><line x1="19" y1="4" x2="10" y2="4"/><line x1="14" y1="20" x2="5" y2="20"/><line x1="15" y1="4" x2="9" y2="20"/></symbol>
+    <symbol id="ic-strike" viewBox="0 0 24 24"><path d="M16 4H9a3 3 0 0 0-2.83 4"/><path d="M14 12a4 4 0 0 1 0 8H6"/><line x1="4" y1="12" x2="20" y2="12"/></symbol>
+    <symbol id="ic-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+    <symbol id="ic-quote" viewBox="0 0 24 24"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></symbol>
+    <symbol id="ic-bullets" viewBox="0 0 24 24"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></symbol>
+    <symbol id="ic-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="/logo.svg" alt="" class="brand-logo" width="44" height="44">
+        <div>
+          <h1 class="brand-title"><span class="brand-my">my</span><span class="brand-wa">WA</span></h1>
+          <p class="subtitle">Portable Personal Greeting Sender · <span id="data-dir-label" class="mono">./data</span></p>
+        </div>
+      </div>
+      <div class="topbar-status">
+        <button type="button" id="wa-pill" class="status-pill status-disconnected" title="WhatsApp connection status — click to open pairing">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="wa-pill-text">Disconnected</span>
+        </button>
+        <button type="button" id="btn-open-help" class="btn btn-icon btn-ghost" aria-label="Open myWA Help Brochure" title="Help Brochure &amp; Quick Guide">
+          <svg class="ic" aria-hidden="true"><use href="#ic-help"/></svg>
+        </button>
+        <a href="https://www.paypal.com/donate/?business=A6ARG7UGPSFD2&no_recurring=0&item_name=Buy+me+a+Dark+Chocolate+Bar+for+myWA%21&currency_code=USD" target="_blank" rel="noreferrer" class="btn btn-icon btn-ghost choco-btn" aria-label="Buy me a Dark Chocolate Bar via PayPal" title="Buy me a Dark Chocolate Bar (PayPal)">
+          <svg class="ic choco-ic" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M15 7 H39 A4.5 4.5 0 0 0 43 13 A4.5 4.5 0 0 0 49 18 A4.5 4.5 0 0 0 51 25 V54 A4 4 0 0 1 47 58 H15 A4 4 0 0 1 11 54 V11 A4 4 0 0 1 15 7 Z" fill="#4E2E1F"/>
+            <circle cx="23" cy="24" r="2.2" fill="#FFF7E6"/>
+            <path d="M34.5 24 Q37.5 21 40.5 24" fill="none" stroke="#FFF7E6" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M25 29 Q31 33.5 37 29" fill="none" stroke="#FFD166" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M10.5 36.5 L18 33.5 L25 37 L32.5 33.5 L40 37 L47.5 34 L52 36.8 V55 A4 4 0 0 1 48 59 H14.5 A4 4 0 0 1 10.5 55 Z" fill="#F5B731"/>
+            <rect x="11" y="43" width="40.5" height="9" rx="1.5" fill="#16804B"/>
+          </svg>
+        </a>
+        <button type="button" id="btn-quit-app" class="btn btn-icon btn-ghost" aria-label="Quit myWA" title="Quit myWA">
+          <svg class="ic" aria-hidden="true"><use href="#ic-power"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="tabs-root">
+      <div class="tablist" role="tablist" aria-label="myWA sections">
+        <button type="button" role="tab" id="tab-compose" aria-selected="true" tabindex="0" title="Compose &amp; Send daily greetings">
+          <svg class="ic" aria-hidden="true"><use href="#ic-compose"/></svg>
+          <span>Compose</span>
+        </button>
+        <button type="button" role="tab" id="tab-lists" aria-selected="false" tabindex="-1" title="Manage contact lists &amp; salutations">
+          <svg class="ic" aria-hidden="true"><use href="#ic-lists"/></svg>
+          <span>Lists</span>
+        </button>
+        <button type="button" role="tab" id="tab-history" aria-selected="false" tabindex="-1" title="View send logs &amp; statuses">
+          <svg class="ic" aria-hidden="true"><use href="#ic-history"/></svg>
+          <span>History</span>
+        </button>
+        <button type="button" role="tab" id="tab-settings" aria-selected="false" tabindex="-1" title="WhatsApp QR pairing, Gemini AI &amp; defaults">
+          <svg class="ic" aria-hidden="true"><use href="#ic-settings"/></svg>
+          <span>Settings</span>
+        </button>
+      </div>
+
+      <div class="panels-stack">
+        <!-- TAB 1: COMPOSE & SEND -->
+        <section id="panel-compose" role="tabpanel" aria-labelledby="tab-compose" tabindex="0">
+          <div class="panel-inner grid-compose">
+            <div class="compose-main">
+              <div id="unpaired-banner" class="callout callout-warn" hidden>
+                <div>
+                  <strong>WhatsApp is not connected.</strong> Pair your phone once via QR code before sending.
+                </div>
+                <button type="button" class="btn btn-icon btn-sm" data-goto-tab="tab-settings" aria-label="Open Settings and Pairing" title="Open Settings &amp; Pairing">
+                  <svg class="ic" aria-hidden="true"><use href="#ic-link"/></svg>
+                </button>
+              </div>
+
+              <details id="card-target-lists" class="card collapsible-card" open>
+                <summary class="card-summary">
+                  <svg class="ic" aria-hidden="true"><use href="#ic-users"/></svg>
+                  <span class="card-summary-title">1. Target Lists</span>
+                  <span id="summary-lists-meta" class="badge summary-badge">0 selected</span>
+                </summary>
+                <div class="collapsible-body">
+                  <div class="card-subbar">
+                    <span class="muted">Choose recipient groups for today</span>
+                    <button type="button" class="btn btn-icon btn-ghost btn-sm" data-goto-tab="tab-lists" aria-label="Manage lists" title="Manage lists">
+                      <svg class="ic" aria-hidden="true"><use href="#ic-lists"/></svg>
+                    </button>
+                  </div>
+                  <div id="compose-lists" class="list-pills" aria-live="polite"></div>
+                </div>
+              </details>
+
+              <details id="card-greeting-image" class="card collapsible-card" open>
+                <summary class="card-summary">
+                  <svg class="ic" aria-hidden="true"><use href="#ic-image"/></svg>
+                  <span class="card-summary-title">2. Greeting Image</span>
+                  <span id="summary-image-meta" class="badge summary-badge">Optional</span>
+                </summary>
+                <div class="collapsible-body">
+                  <div class="gemini-daily-bar">
+                    <div class="gemini-daily-info">
+                      <span class="badge badge-ai"><svg class="ic" aria-hidden="true"><use href="#ic-sparkles"/></svg> Gemini Daily</span>
+                      <span id="ai-daily-status" class="muted">Checking today's image...</span>
+                    </div>
+                    <div class="gemini-daily-actions">
+                      <button type="button" id="btn-ai-use-or-gen" class="btn btn-icon btn-sm btn-primary" aria-label="Generate today's Gemini AI image" title="Generate today's Gemini AI image">
+                        <svg class="ic" aria-hidden="true"><use href="#ic-sparkles"/></svg>
+                      </button>
+                      <button type="button" id="btn-ai-regen" class="btn btn-icon btn-sm" aria-label="Regenerate today's Gemini AI image" title="Regenerate today's Gemini AI image" hidden>
+                        <svg class="ic" aria-hidden="true"><use href="#ic-refresh"/></svg>
+                      </button>
+                      <button type="button" id="btn-clear-image" class="btn btn-icon btn-ghost btn-sm" aria-label="Remove attached image" title="Remove attached image" hidden>
+                        <svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="field-row compact">
+                    <label for="ai-prompt-override" class="sr-only">Daily AI image prompt override</label>
+                    <input type="text" id="ai-prompt-override" placeholder="Optional prompt override for today (supports {{day}} and {{date}})">
+                  </div>
+
+                  <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload or paste greeting image">
+                    <input type="file" id="image-file-input" accept="image/png,image/jpeg,image/webp" hidden>
+                    <div id="dropzone-empty" class="dropzone-empty">
+                      <p><svg class="ic" aria-hidden="true"><use href="#ic-paperclip"/></svg> <strong>Drop an image</strong>, click to browse, or press <kbd>Ctrl</kbd>+<kbd>V</kbd></p>
+                      <p class="muted">Copy-paste directly from <code>gemini.google.com</code> works too</p>
+                    </div>
+                    <div id="dropzone-preview" class="dropzone-preview" hidden>
+                      <img id="attached-img-preview" alt="Attached greeting preview">
+                      <div class="preview-meta">
+                        <span id="attached-img-name" class="mono"></span>
+                        <span class="muted">Attached to every message in this run</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <div class="card">
+                <div class="card-head">
+                  <h2><svg class="ic" aria-hidden="true"><use href="#ic-message"/></svg> 3. Greeting Message</h2>
+                  <div class="inline-actions">
+                    <select id="template-select" aria-label="Load saved template" title="Load saved template">
+                      <option value="">Load saved template...</option>
+                    </select>
+                    <button type="button" id="btn-save-template" class="btn btn-icon btn-ghost btn-sm" aria-label="Save current text as template" title="Save current text as template">
+                      <svg class="ic" aria-hidden="true"><use href="#ic-save"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="msg-toolbar" role="toolbar" aria-label="Message formatting and emoji" aria-controls="greeting-text">
+                  <button type="button" id="btn-emoji-picker" class="btn btn-icon btn-sm" popovertarget="emoji-popover" aria-label="Insert emoji" title="Insert emoji">
+                    <svg class="ic" aria-hidden="true"><use href="#ic-smile"/></svg>
+                  </button>
+                  <span class="toolbar-sep" role="separator" aria-orientation="vertical"></span>
+                  <div class="inline-actions" role="group" aria-label="WhatsApp Markdown formatting">
+                    <button type="button" class="btn btn-icon btn-ghost btn-sm" data-md-wrap="*" data-md-ph="bold" aria-label="Bold (*text*)" title="Bold (*text* · Ctrl+B)">
+                      <svg class="ic" aria-hidden="true"><use href="#ic-bold"/></svg>
+                    </button>
+                    <button type="button" class="btn btn-icon btn-ghost btn-sm" data-md-wrap="_" data-md-ph="italic" aria-label="Italic (_text_)" title="Italic (_text_ · Ctrl+I)">
+                      <svg class="ic" aria-hidden="true"><use href="#ic-italic"/></svg>
+                    </button>
+                    <button type="button" class="btn btn-icon btn-ghost btn-sm" data-md-wrap="~" data-md-ph="text" aria-label="Strikethrough (~text~)" title="Strikethrough (~text~)">
+                      <svg class="ic" aria-hidden="true"><use href="#ic-strike"/></svg>
+                    </button>
+                    <button type="button" class="btn btn-icon btn-ghost btn-sm" data-md-wrap="`" data-md-ph="code" aria-label="Monospace (`text`)" title="Monospace (`text`)">
+                      <svg class="ic" aria-hidden="true"><use href="#ic-code"/></svg>
+                    </button>
+                    <button type="button" class="btn btn-icon btn-ghost btn-sm" data-md-line="> " aria-label="Quote (> line)" title="Quote (&gt; line)">
+                      <svg class="ic" aria-hidden="true"><use href="#ic-quote"/></svg>
+                    </button>
+                    <button type="button" class="btn btn-icon btn-ghost btn-sm" data-md-line="- " aria-label="Bullet list (- item)" title="Bullet list (- item)">
+                      <svg class="ic" aria-hidden="true"><use href="#ic-bullets"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="chips-row" aria-label="Insert personalization tokens">
+                  <button type="button" class="chip" data-insert="{{name}}" title="Insert custom salutation or first name">+ {{name}}</button>
+                  <button type="button" class="chip" data-insert="{{full_name}}" title="Insert full contact name">+ {{full_name}}</button>
+                  <button type="button" class="chip" data-insert="{{day}}" title="Insert day of week">+ {{day}}</button>
+                  <button type="button" class="chip" data-insert="{{date}}" title="Insert formatted date">+ {{date}}</button>
+                  <button type="button" class="chip" data-insert="{Good morning|Happy {{day}}|Wishing you a wonderful day}" title="Insert random greeting variation">+ Spintax</button>
+                </div>
+
+                <div id="emoji-popover" popover="auto" class="emoji-popover" aria-label="Emoji picker">
+                  <div id="emoji-cats" class="emoji-cats" role="group" aria-label="Emoji categories"></div>
+                  <div id="emoji-grid" class="emoji-grid" role="group" aria-label="Emojis"></div>
+                  <p class="emoji-hint muted">Click to insert · Esc to close</p>
+                </div>
+
+                <label for="greeting-text" class="sr-only">Greeting message text</label>
+                <textarea id="greeting-text" rows="4" placeholder="Write your greeting... Example: {Good morning|Happy {{day}}} {{name}}! Hope your day is off to a bright start."></textarea>
+
+                <div class="card-footer">
+                  <div class="schedule-control">
+                    <label class="schedule-field" title="Optional scheduled start time (leave empty to send immediately)">
+                      <svg class="ic" aria-hidden="true"><use href="#ic-history"/></svg>
+                      <span class="schedule-label">Schedule</span>
+                      <input type="datetime-local" id="cfg-start-at" aria-label="Campaign start time">
+                    </label>
+                    <button type="button" id="btn-clear-start-at" class="btn btn-icon btn-sm btn-ghost" aria-label="Clear scheduled start time" title="Clear start time (send immediately)" hidden>
+                      <svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg>
+                    </button>
+                  </div>
+                  <div class="inline-actions">
+                    <button type="button" id="btn-preview-campaign" class="btn btn-icon btn-primary" aria-label="Preview personalized messages" title="Preview personalized messages">
+                      <svg class="ic" aria-hidden="true"><use href="#ic-eye"/></svg>
+                    </button>
+                    <button type="button" id="btn-start-campaign" class="btn btn-icon btn-success" aria-label="Start sending messages" title="Start sending messages" disabled>
+                      <svg class="ic" aria-hidden="true"><use href="#ic-send"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <details class="pacing-details">
+                  <summary><svg class="ic" aria-hidden="true"><use href="#ic-sliders"/></svg> Anti-Lock Pacing &amp; Safety</summary>
+                  <div class="callout callout-danger" role="alert">
+                    <svg class="ic" aria-hidden="true"><use href="#ic-alert"/></svg>
+                    <div>
+                      <strong>Account Ban Warning:</strong> Lowering delays or speeding up message bursts can trigger a <strong>temporary or permanent WhatsApp ban</strong>. Keep randomized delays conservative (18–45s+), keep batch pauses enabled, and send only to people who know you.
+                    </div>
+                  </div>
+                  <div class="pacing-grid">
+                    <label>Min delay (sec)<input type="number" id="cfg-min-delay" min="1" max="600"></label>
+                    <label>Max delay (sec)<input type="number" id="cfg-max-delay" min="1" max="600"></label>
+                    <label>Pause every N msgs<input type="number" id="cfg-batch-size" min="0" max="200"></label>
+                    <label>Batch pause min (sec)<input type="number" id="cfg-batch-min" min="0" max="1800"></label>
+                    <label>Batch pause max (sec)<input type="number" id="cfg-batch-max" min="0" max="1800"></label>
+                    <label class="checkbox-label"><input type="checkbox" id="cfg-typing"> Simulate typing (2–5s)</label>
+                    <label class="checkbox-label"><input type="checkbox" id="cfg-shuffle"> Shuffle recipient order</label>
+                  </div>
+                </details>
+              </div>
+            </div>
+
+            <div class="compose-side">
+              <!-- Live Campaign Queue -->
+              <div id="live-queue-card" class="card" hidden>
+                <div class="card-head">
+                  <h2><svg class="ic" aria-hidden="true"><use href="#ic-send"/></svg> Live Send Queue</h2>
+                  <span id="queue-state-badge" class="badge">idle</span>
+                </div>
+                <div class="progress-wrap">
+                  <div id="queue-progress-bar" class="progress-bar" style="width: 0%"></div>
+                </div>
+                <div class="queue-stats">
+                  <span id="queue-counts">0 / 0 sent</span>
+                  <span id="queue-countdown" class="mono"></span>
+                </div>
+                <p id="queue-phase-note" class="muted"></p>
+                <div class="inline-actions wrap">
+                  <button type="button" id="btn-q-pause" class="btn btn-icon btn-sm" aria-label="Pause campaign" title="Pause campaign">
+                    <svg class="ic" aria-hidden="true"><use href="#ic-pause"/></svg>
+                  </button>
+                  <button type="button" id="btn-q-resume" class="btn btn-icon btn-sm btn-primary" aria-label="Resume campaign" title="Resume campaign" hidden>
+                    <svg class="ic" aria-hidden="true"><use href="#ic-play"/></svg>
+                  </button>
+                  <button type="button" id="btn-q-abort" class="btn btn-icon btn-sm btn-danger" aria-label="Abort campaign" title="Abort campaign">
+                    <svg class="ic" aria-hidden="true"><use href="#ic-stop"/></svg>
+                  </button>
+                  <button type="button" id="btn-q-retry" class="btn btn-icon btn-sm" aria-label="Retry failed messages" title="Retry failed messages" hidden>
+                    <svg class="ic" aria-hidden="true"><use href="#ic-rotate"/></svg>
+                  </button>
+                </div>
+                <div id="queue-last-sent" class="queue-last-sent" hidden></div>
+                <div tabindex="0" role="region" aria-labelledby="queue-table-cap" class="table-wrapper compact-table">
+                  <table>
+                    <caption id="queue-table-cap" class="sr-only">Live send queue items</caption>
+                    <thead>
+                      <tr><th>Recipient</th><th>Status</th><th>Detail</th></tr>
+                    </thead>
+                    <tbody id="queue-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Preview Recipients -->
+              <div class="card preview-card">
+                <div class="card-head">
+                  <h2><svg class="ic" aria-hidden="true"><use href="#ic-eye"/></svg> 4. Recipient Preview</h2>
+                  <div class="inline-actions">
+                    <button type="button" id="btn-select-all-preview" class="btn btn-icon btn-ghost btn-sm" aria-label="Select all recipients" title="Select all recipients">
+                      <svg class="ic" aria-hidden="true"><use href="#ic-check-all"/></svg>
+                    </button>
+                    <button type="button" id="btn-select-unsent-preview" class="btn btn-icon btn-ghost btn-sm" aria-label="Select unsent today only" title="Select unsent today only">
+                      <svg class="ic" aria-hidden="true"><use href="#ic-filter"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <p id="preview-summary" class="muted preview-summary">Select lists and click the preview eye button to inspect every personalized message.</p>
+                <div id="preview-list" class="wa-preview-feed" role="list" aria-label="Personalized WhatsApp message preview">
+                  <p class="muted center wa-preview-empty">No preview generated yet.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: LISTS & CONTACTS -->
+        <section id="panel-lists" role="tabpanel" aria-labelledby="tab-lists" hidden>
+          <div class="panel-inner grid-lists">
+            <div class="card lists-sidebar-card">
+              <div class="card-head">
+                <h2><svg class="ic" aria-hidden="true"><use href="#ic-lists"/></svg> My Lists</h2>
+                <div class="inline-actions">
+                  <select id="lists-sort" class="sort-select" aria-label="Sort my lists" title="Sort my lists">
+                    <option value="name-asc">Name A–Z</option>
+                    <option value="name-desc">Name Z–A</option>
+                    <option value="count-desc">Most contacts</option>
+                    <option value="count-asc">Fewest contacts</option>
+                    <option value="newest">Newest</option>
+                  </select>
+                  <button type="button" id="btn-new-list" class="btn btn-icon btn-sm btn-primary" aria-label="Create new list" title="Create new list">
+                    <svg class="ic" aria-hidden="true"><use href="#ic-plus"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div id="lists-sidebar" class="lists-menu"></div>
+            </div>
+
+            <div class="card lists-members-card">
+              <div class="card-head wrap">
+                <div>
+                  <h2 id="active-list-title">Select a list</h2>
+                  <p id="active-list-desc" class="muted"></p>
+                </div>
+                <div class="inline-actions wrap" id="list-actions-bar" hidden>
+                  <select id="members-sort" class="sort-select" aria-label="Sort contacts" title="Sort contacts">
+                    <option value="name-asc">Name A–Z</option>
+                    <option value="name-desc">Name Z–A</option>
+                    <option value="salutation-asc">Salutation A–Z</option>
+                    <option value="active-first">Active first</option>
+                    <option value="inactive-first">Inactive first</option>
+                    <option value="people-first">Contacts first</option>
+                    <option value="groups-first">Groups first</option>
+                  </select>
+                  <button type="button" id="btn-pick-wa-contacts" class="btn btn-icon btn-sm btn-primary" aria-label="Add from WhatsApp contacts and groups" title="Add from WhatsApp contacts &amp; groups">
+                    <svg class="ic" aria-hidden="true"><use href="#ic-users"/></svg>
+                  </button>
+                  <button type="button" id="btn-import-csv" class="btn btn-icon btn-sm" aria-label="Import CSV" title="Import CSV">
+                    <svg class="ic" aria-hidden="true"><use href="#ic-upload"/></svg>
+                  </button>
+                  <input type="file" id="csv-file-input" accept=".csv,text/csv" hidden>
+                  <button type="button" id="btn-export-csv" class="btn btn-icon btn-sm" aria-label="Export CSV" title="Export CSV">
+                    <svg class="ic" aria-hidden="true"><use href="#ic-download"/></svg>
+                  </button>
+                  <button type="button" id="btn-rename-list" class="btn btn-icon btn-sm btn-ghost" aria-label="Rename list" title="Rename list">
+                    <svg class="ic" aria-hidden="true"><use href="#ic-edit"/></svg>
+                  </button>
+                  <button type="button" id="btn-delete-list" class="btn btn-icon btn-sm btn-danger" aria-label="Delete list" title="Delete list">
+                    <svg class="ic" aria-hidden="true"><use href="#ic-trash"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <form id="manual-member-form" class="inline-form" hidden>
+                <input type="text" id="manual-phone" placeholder="Phone (e.g. +919876543210)" required>
+                <input type="text" id="manual-display" placeholder="Full Name (e.g. Rahul Sharma)" required>
+                <input type="text" id="manual-salutation" placeholder="Salutation {{name}} (e.g. Rahul)">
+                <button type="submit" class="btn btn-icon btn-sm btn-primary" aria-label="Add contact" title="Add contact">
+                  <svg class="ic" aria-hidden="true"><use href="#ic-plus"/></svg>
+                </button>
+              </form>
+
+              <div tabindex="0" role="region" aria-labelledby="members-table-cap" class="table-wrapper">
+                <table class="responsive-stacked">
+                  <caption id="members-table-cap" class="sr-only">Members in selected contact list</caption>
+                  <thead>
+                    <tr>
+                      <th>Contact / Group</th>
+                      <th>Salutation (<code>{{name}}</code>)</th>
+                      <th>Active</th>
+                      <th>Remove</th>
+                    </tr>
+                  </thead>
+                  <tbody id="members-tbody">
+                    <tr><td colspan="4" class="muted center">Select a list to view or add contacts.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: HISTORY -->
+        <section id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden>
+          <div class="panel-inner">
+            <div class="card history-card">
+              <div class="card-head wrap">
+                <h2><svg class="ic" aria-hidden="true"><use href="#ic-history"/></svg> Send History</h2>
+                <div class="inline-actions wrap">
+                  <input type="date" id="history-date" aria-label="Filter by date" title="Filter by date">
+                  <select id="history-status" aria-label="Filter by status" title="Filter by status">
+                    <option value="">All statuses</option>
+                    <option value="sent">Sent</option>
+                    <option value="failed">Failed</option>
+                  </select>
+                  <button type="button" id="btn-refresh-history" class="btn btn-icon btn-sm" aria-label="Refresh history" title="Refresh history">
+                    <svg class="ic" aria-hidden="true"><use href="#ic-refresh"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div tabindex="0" role="region" aria-labelledby="history-table-cap" class="table-wrapper">
+                <table>
+                  <caption id="history-table-cap" class="sr-only">Greeting send logs</caption>
+                  <thead>
+                    <tr>
+                      <th>Time</th>
+                      <th>Recipient</th>
+                      <th>Message</th>
+                      <th>Media</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="history-tbody">
+                    <tr><td colspan="5" class="muted center">No send history yet.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: SETTINGS & PAIRING -->
+        <section id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+          <div class="panel-inner grid-settings">
+            <div class="card">
+              <div class="card-head">
+                <h2><svg class="ic" aria-hidden="true"><use href="#ic-link"/></svg> WhatsApp Linked Device</h2>
+                <span id="settings-wa-badge" class="badge">disconnected</span>
+              </div>
+              <p id="settings-wa-msg" class="muted">Pair once by scanning the QR code from WhatsApp → Linked Devices on your phone.</p>
+              <div id="qr-box" class="qr-box" hidden>
+                <img id="qr-img" alt="WhatsApp Linked Device QR Code">
+              </div>
+              <div id="paired-box" class="paired-box" hidden>
+                <div><strong>Account:</strong> <span id="paired-jid" class="mono"></span></div>
+                <div><strong>Name:</strong> <span id="paired-push"></span></div>
+              </div>
+              <div class="inline-actions wrap">
+                <button type="button" id="btn-wa-connect" class="btn btn-icon btn-primary" aria-label="Connect or show QR code" title="Connect / Show QR code">
+                  <svg class="ic" aria-hidden="true"><use href="#ic-link"/></svg>
+                </button>
+                <button type="button" id="btn-wa-disconnect" class="btn btn-icon" aria-label="Disconnect session" title="Disconnect session" hidden>
+                  <svg class="ic" aria-hidden="true"><use href="#ic-unlink"/></svg>
+                </button>
+                <button type="button" id="btn-wa-logout" class="btn btn-icon btn-danger" aria-label="Unlink WhatsApp device" title="Unlink WhatsApp device" hidden>
+                  <svg class="ic" aria-hidden="true"><use href="#ic-trash"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <form id="settings-form" class="settings-form-contents">
+              <div class="card">
+                <div class="card-head">
+                  <h2><svg class="ic" aria-hidden="true"><use href="#ic-sparkles"/></svg> Gemini AI</h2>
+                </div>
+                <div class="callout">
+                  <div>
+                    <strong>About your Gmail / gemini.google.com quota:</strong> The web app at <code>gemini.google.com</code> doesn't offer an official login API, so <strong>Option 1</strong> is adding a Google AI Studio API key below (created with your same Google account) for 1-click daily generation. <strong>Option 2</strong> is copying an image from <code>gemini.google.com</code> and pressing <kbd>Ctrl</kbd>+<kbd>V</kbd> in Compose.
+                  </div>
+                </div>
+                <div class="stack-form">
+                  <label>
+                    Google AI Studio API Key (<a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Get key</a>)
+                    <div class="inline-actions">
+                      <input type="password" id="set-gemini-key" autocomplete="off" placeholder="Paste API key to set or replace">
+                      <button type="button" id="btn-clear-api-key" class="btn btn-icon btn-sm btn-ghost" aria-label="Clear saved API key" title="Clear saved API key" hidden>
+                        <svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg>
+                      </button>
+                    </div>
+                    <small id="api-key-status" class="muted">Not set</small>
+                  </label>
+
+                  <label>
+                    Gemini Image Model
+                    <select id="set-gemini-model-preset">
+                      <option value="gemini-3.1-flash-image">gemini-3.1-flash-image (Recommended)</option>
+                      <option value="gemini-2.5-flash-image">gemini-2.5-flash-image</option>
+                      <option value="custom">Custom model ID...</option>
+                    </select>
+                  </label>
+                  <label id="custom-model-wrap" hidden>
+                    Custom Model ID
+                    <input type="text" id="set-gemini-model-custom" placeholder="e.g. gemini-3.1-flash-image">
+                  </label>
+
+                  <label>
+                    Aspect Ratio
+                    <select id="set-gemini-aspect">
+                      <option value="1:1">1:1 (Square)</option>
+                      <option value="4:3">4:3</option>
+                      <option value="16:9">16:9</option>
+                      <option value="9:16">9:16</option>
+                    </select>
+                  </label>
+
+                  <label>
+                    Default Daily Image Prompt (supports <code>{{day}}</code> and <code>{{date}}</code>)
+                    <textarea id="set-gemini-prompt" rows="3"></textarea>
+                  </label>
+
+                  <div>
+                    <button type="submit" class="btn btn-icon btn-primary" aria-label="Save settings" title="Save settings">
+                      <svg class="ic" aria-hidden="true"><use href="#ic-save"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h2><svg class="ic" aria-hidden="true"><use href="#ic-sliders"/></svg> Pacing &amp; Appearance</h2>
+                </div>
+                <div class="stack-form">
+                  <div class="callout callout-danger" role="alert">
+                    <svg class="ic" aria-hidden="true"><use href="#ic-alert"/></svg>
+                    <div>
+                      <strong>Account Ban Warning:</strong> Speeding up sending by reducing delays or disabling batch cool-down pauses significantly increases the risk of getting your WhatsApp number <strong>temporarily or permanently banned</strong>. Use conservative human-like intervals (18–45s+).
+                    </div>
+                  </div>
+                  <div class="pacing-grid">
+                    <label>Min delay (sec)<input type="number" id="set-min-delay" min="1" max="600"></label>
+                    <label>Max delay (sec)<input type="number" id="set-max-delay" min="1" max="600"></label>
+                    <label>Pause every N msgs<input type="number" id="set-batch-size" min="0" max="200"></label>
+                    <label>Batch pause min (sec)<input type="number" id="set-batch-min" min="0" max="1800"></label>
+                    <label>Batch pause max (sec)<input type="number" id="set-batch-max" min="0" max="1800"></label>
+                    <label class="checkbox-label"><input type="checkbox" id="set-typing"> Simulate typing</label>
+                    <label class="checkbox-label"><input type="checkbox" id="set-shuffle"> Shuffle order</label>
+                  </div>
+
+                  <div class="theme-control">
+                    <span class="field-label">Color Theme</span>
+                    <div class="segmented" role="group" aria-label="Color theme">
+                      <button type="button" class="seg-btn btn-icon" id="btn-theme-system" data-theme-choice="system" aria-label="System theme" title="System theme (light)">
+                        <svg class="ic" aria-hidden="true"><use href="#ic-monitor"/></svg>
+                      </button>
+                      <button type="button" class="seg-btn btn-icon" data-theme-choice="light" aria-label="Light theme" title="Light theme">
+                        <svg class="ic" aria-hidden="true"><use href="#ic-sun"/></svg>
+                      </button>
+                      <button type="button" class="seg-btn btn-icon" data-theme-choice="dark" aria-label="Dark theme" title="Dark theme">
+                        <svg class="ic" aria-hidden="true"><use href="#ic-moon"/></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <button type="submit" class="btn btn-icon btn-primary" aria-label="Save settings" title="Save settings">
+                      <svg class="ic" aria-hidden="true"><use href="#ic-save"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </form>
+
+            <details id="wa-trace-details" class="card collapsible-card card-span-full">
+              <summary class="card-summary">
+                <svg class="ic" aria-hidden="true"><use href="#ic-history"/></svg>
+                <span class="card-summary-title">WhatsApp Protocol Trace (whatsmeow)</span>
+                <span id="trace-level-badge" class="badge summary-badge">INFO</span>
+              </summary>
+              <div class="collapsible-body">
+                <p class="muted trace-help">Set level to <code>DEBUG</code> (or start with <code>--debug</code>), send a test greeting, and watch for <code>DELIVERED (2 ticks)</code> vs <code>RETRY REQUESTED</code> or server errors.</p>
+                <div class="inline-actions wrap trace-toolbar">
+                  <select id="trace-level-select" aria-label="Trace log level" title="Trace log level">
+                    <option value="WARN">WARN</option>
+                    <option value="INFO" selected>INFO</option>
+                    <option value="DEBUG">DEBUG</option>
+                  </select>
+                  <button type="button" id="btn-trace-refresh" class="btn btn-icon btn-sm" aria-label="Refresh trace log" title="Refresh trace log">
+                    <svg class="ic" aria-hidden="true"><use href="#ic-refresh"/></svg>
+                  </button>
+                  <button type="button" id="btn-trace-copy" class="btn btn-icon btn-sm" aria-label="Copy trace log" title="Copy trace log">
+                    <svg class="ic" aria-hidden="true"><use href="#ic-copy"/></svg>
+                  </button>
+                  <button type="button" id="btn-trace-clear" class="btn btn-icon btn-sm btn-danger" aria-label="Clear trace log" title="Clear trace log">
+                    <svg class="ic" aria-hidden="true"><use href="#ic-trash"/></svg>
+                  </button>
+                </div>
+                <pre id="wa-trace-output" class="trace-box">No trace entries yet.</pre>
+              </div>
+            </details>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- NATIVE MODAL: PICK FROM WHATSAPP DIRECTORY -->
+  <dialog id="wa-picker-dialog" closedby="any" aria-labelledby="wa-picker-title">
+    <h1 id="wa-picker-title">Add from WhatsApp Contacts &amp; Groups</h1>
+    <div class="dialog-body">
+      <div class="inline-actions">
+        <input type="search" id="wa-dir-search" placeholder="Search contacts or groups across multiple queries..." autofocus>
+        <button type="button" id="btn-refresh-dir" class="btn btn-icon btn-sm" aria-label="Sync WhatsApp contacts and groups" title="Sync WhatsApp contacts &amp; groups">
+          <svg class="ic" aria-hidden="true"><use href="#ic-refresh"/></svg>
+        </button>
+      </div>
+      <div id="wa-picker-selected" class="picker-selected-bar" hidden>
+        <div class="picker-selected-head">
+          <span id="wa-picker-count" class="field-label">Selected (0)</span>
+          <button type="button" id="btn-clear-picker" class="btn btn-icon btn-ghost btn-sm" aria-label="Clear selection" title="Clear selection">
+            <svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg>
+          </button>
+        </div>
+        <div id="wa-picker-chips" class="chips-row"></div>
+      </div>
+      <div id="wa-dir-list" class="dir-list"></div>
+    </div>
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" value="cancel" class="btn btn-icon" aria-label="Cancel" title="Cancel">
+        <svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg>
+      </button>
+      <button type="button" id="btn-add-selected-dir" class="btn btn-icon btn-primary" aria-label="Add selected contacts" title="Add selected contacts" disabled>
+        <svg class="ic" aria-hidden="true"><use href="#ic-plus"/></svg>
+      </button>
+    </form>
+  </dialog>
+
+  <!-- NATIVE MODAL: LIST CREATE / RENAME -->
+  <dialog id="list-dialog" closedby="any" aria-labelledby="list-dialog-title">
+    <h1 id="list-dialog-title">New List</h1>
+    <form id="list-dialog-form" class="stack-form">
+      <label>List Name<input type="text" id="list-dialog-name" required autofocus></label>
+      <label>Description<input type="text" id="list-dialog-desc" placeholder="Optional note"></label>
+      <div class="dialog-actions">
+        <button type="button" id="btn-list-dialog-cancel" class="btn btn-icon" aria-label="Cancel" title="Cancel">
+          <svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg>
+        </button>
+        <button type="submit" class="btn btn-icon btn-primary" aria-label="Save list" title="Save list">
+          <svg class="ic" aria-hidden="true"><use href="#ic-save"/></svg>
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- NATIVE MODAL: CONFIRMATION -->
+  <dialog id="confirm-dialog" aria-labelledby="confirm-dialog-title">
+    <h1 id="confirm-dialog-title">Confirm Action</h1>
+    <p id="confirm-dialog-msg"></p>
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" value="cancel" class="btn" autofocus>Cancel</button>
+      <button type="submit" value="confirm" class="btn btn-danger">Confirm</button>
+    </form>
+  </dialog>
+
+  <!-- NATIVE MODAL: HELP BROCHURE -->
+  <dialog id="help-dialog" closedby="any" aria-labelledby="help-dialog-title" class="help-brochure">
+    <div class="brochure-head">
+      <div class="brand">
+        <img src="/logo.svg" alt="" width="38" height="38">
+        <div>
+          <h1 id="help-dialog-title">myWA Quick Guide &amp; Brochure</h1>
+          <p class="muted">Lightweight portable personal greeting sender · MIT Open Source</p>
+        </div>
+      </div>
+      <form method="dialog">
+        <button type="submit" value="close" class="btn btn-icon btn-ghost" aria-label="Close help brochure" title="Close" autofocus>
+          <svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg>
+        </button>
+      </form>
+    </div>
+
+    <div class="brochure-grid">
+      <section class="brochure-card">
+        <h2>1. Three-Step Daily Flow</h2>
+        <ol>
+          <li><strong>Pair Once:</strong> Open <em>Settings</em> → Connect, then scan QR in WhatsApp → Linked Devices.</li>
+          <li><strong>Build Lists:</strong> In <em>Lists</em>, click the contacts icon to pick across multiple searches &amp; set custom <code>{{name}}</code> salutations.</li>
+          <li><strong>Preview &amp; Send:</strong> Pick lists, attach an image, preview every message, and send safely.</li>
+        </ol>
+      </section>
+
+      <section class="brochure-card">
+        <h2>2. Personalization &amp; Spintax</h2>
+        <ul>
+          <li><code>{{name}}</code> — Custom salutation or auto first name (<em>"everyone"</em> for groups)</li>
+          <li><code>{{full_name}}</code> — Full contact/group name</li>
+          <li><code>{{day}}</code> / <code>{{date}}</code> — Today's weekday &amp; date</li>
+          <li><code>{Hi|Good morning|Warm wishes}</code> — Random greeting opener per recipient</li>
+          <li>Formatting: <code>*bold*</code>, <code>_italic_</code>, <code>~strike~</code>, <code>`mono`</code>, <code>&gt; quote</code></li>
+        </ul>
+      </section>
+
+      <section class="brochure-card">
+        <h2>3. Greeting Images (2 Ways)</h2>
+        <ul>
+          <li><strong>Gemini AI Daily Mode:</strong> Add a Google AI Studio key in <em>Settings</em> to generate &amp; cache 1 fresh image/day.</li>
+          <li><strong>Direct Web Paste:</strong> Generate an image in <code>gemini.google.com</code>, copy it, and press <kbd>Ctrl</kbd>+<kbd>V</kbd> in Compose.</li>
+        </ul>
+      </section>
+
+      <section class="brochure-card">
+        <h2>4. Safety &amp; Portable Lifecycle</h2>
+        <ul>
+          <li>Randomized delays (18–45s), batch cool-down pauses, and typing simulation protect your account.</li>
+          <li>All data lives in portable <code>./data/</code> next to the binary.</li>
+          <li>Closing the last browser tab auto-stops <code>myWA</code> after 4s (use <code>--keep-alive</code> to stay running).</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="brochure-support">
+      <svg class="choco-hero" viewBox="0 0 64 64" width="46" height="46" aria-hidden="true">
+        <path d="M15 7 H39 A4.5 4.5 0 0 0 43 13 A4.5 4.5 0 0 0 49 18 A4.5 4.5 0 0 0 51 25 V54 A4 4 0 0 1 47 58 H15 A4 4 0 0 1 11 54 V11 A4 4 0 0 1 15 7 Z" fill="#4E2E1F" stroke="#1E0E08" stroke-width="1.8"/>
+        <rect x="14.5" y="10.5" width="14" height="10" rx="2" fill="#5D3A29"/>
+        <rect x="31.5" y="10.5" width="9.5" height="10" rx="2" fill="#5D3A29"/>
+        <circle cx="22.5" cy="27.2" r="1.8" fill="#FFF7E6"/>
+        <path d="M35.5 27.2 Q38 25 40.5 27.2" fill="none" stroke="#FFF7E6" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M26 30.8 Q31 34.4 36 30.8" fill="none" stroke="#FFD166" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M10.5 36.5 L18 33.5 L25 37 L32.5 33.5 L40 37 L47.5 34 L52 36.8 V55 A4 4 0 0 1 48 59 H14.5 A4 4 0 0 1 10.5 55 Z" fill="#F5B731"/>
+        <rect x="11.2" y="42.5" width="40" height="11" rx="1.5" fill="#16804B"/>
+        <text x="31.2" y="50.4" text-anchor="middle" font-family="system-ui, sans-serif" font-size="6.8" font-weight="800" fill="#FFF7E6">85% DARK</text>
+      </svg>
+      <div class="brochure-support-text">
+        <strong>Enjoying myWA? Fuel the next release!</strong>
+        <p class="muted">No subscriptions, no tracking — if myWA brightens your mornings, buy me a dark chocolate bar.</p>
+      </div>
+      <a href="https://www.paypal.com/donate/?business=A6ARG7UGPSFD2&no_recurring=0&item_name=Buy+me+a+Dark+Chocolate+Bar+for+myWA%21&currency_code=USD" target="_blank" rel="noreferrer" class="btn btn-primary">
+        Buy a Dark Chocolate Bar
+      </a>
+    </div>
+    <p class="muted brochure-foot">&copy; 2026 Crysanthus (<code>crysanthus@gmail.com</code>) · MIT License</p>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

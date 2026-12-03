@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>myWA — Personal WhatsApp Daily Greeting Sender</title>
+  <meta name="description" content="Lightweight ~19 MB pure-Go desktop-web app for personalized daily WhatsApp greetings with human pacing, Gemini AI artwork, and 100% local privacy.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta name="theme-color" content="#16804b">
+  <meta property="og:title" content="myWA — Personal WhatsApp Daily Greeting Sender">
+  <meta property="og:description" content="Send warm, personalized daily WhatsApp text and image greetings from your own computer — zero cloud, pure Go, human pacing.">
+  <meta property="og:image" content="assets/mywa-cartoon-hero.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <img src="assets/mywa.svg" alt="" width="34" height="34">
+        <span>my<span class="brand-wa">WA</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#brochure">Brochure</a>
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#install">Install</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-sm" href="https://github.com/crysanthus/myWA" target="_blank" rel="noreferrer">GitHub</a>
+        <a class="btn btn-sm btn-choco" href="https://www.paypal.com/donate/?business=A6ARG7UGPSFD2&amp;no_recurring=0&amp;item_name=Buy+me+a+Dark+Chocolate+Bar+for+myWA%21&amp;currency_code=USD" target="_blank" rel="noreferrer">
+          <img src="assets/dark-chocolate.svg" alt="" width="20" height="20">
+          Dark Chocolate
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Portable Pure Go &middot; 100% Local &middot; MIT Open Source</span>
+          <h1>Warm daily WhatsApp greetings, sent like a human.</h1>
+          <p class="hero-lead">
+            <strong>myWA</strong> runs locally in a single <strong>~19&nbsp;MB</strong> executable with zero cloud servers or tracking. Pair via QR once, customize <code>{{name}}</code> and spintax openers, attach a Gemini AI sunrise card, and send at gentle human intervals.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#install">Download &amp; Install</a>
+            <a class="btn" href="#brochure">View Cartoon Brochure</a>
+            <a class="btn" href="https://github.com/crysanthus/myWA" target="_blank" rel="noreferrer">View on GitHub</a>
+          </div>
+          <div class="spec-pills">
+            <span class="pill">~19 MB Single Binary</span>
+            <span class="pill">Pure Go SQLite</span>
+            <span class="pill">WhatsApp Linked Device</span>
+            <span class="pill">Linux &middot; Windows &middot; macOS</span>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img
+            src="assets/mywa-cartoon-hero.png"
+            alt="Cartoon creator waving from a sunlit morning desk as myWA sends sunrise and flower greeting cards with green double checkmarks to family and friends"
+            width="1376"
+            height="768"
+            fetchpriority="high"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- HI-DEF CARTOON PROMOTIONAL BROCHURE -->
+    <section id="brochure" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Hi-Def Cartoon Promotional Brochure</h2>
+            <p>Click the poster to inspect full resolution, or download it to share myWA with friends and contributors.</p>
+          </div>
+        </div>
+
+        <div class="brochure-grid">
+          <div class="poster-frame reveal-card">
+            <button
+              type="button"
+              class="poster-btn"
+              data-lightbox-src="assets/mywa-cartoon-brochure.png"
+              data-lightbox-title="myWA — Hi-Def Cartoon Promotional Brochure"
+              aria-label="Open full-size cartoon promotional brochure"
+            >
+              <img
+                src="assets/mywa-cartoon-brochure.png"
+                alt="High-definition cartoon promotional brochure for myWA showing Personal Greetings, AI Daily Art, Human Pacing, 100% Local & Private, and Linux, Windows, macOS support"
+                width="896"
+                height="1200"
+                loading="lazy"
+              >
+            </button>
+            <div class="poster-actions">
+              <button
+                type="button"
+                class="btn btn-primary btn-sm"
+                data-lightbox-src="assets/mywa-cartoon-brochure.png"
+                data-lightbox-title="myWA — Hi-Def Cartoon Promotional Brochure"
+              >
+                Zoom Full-Size
+              </button>
+              <a class="btn btn-sm" href="assets/mywa-cartoon-brochure.png" download="myWA-Cartoon-Brochure.png">
+                Download Brochure (PNG)
+              </a>
+            </div>
+          </div>
+
+          <div class="walkthrough-list">
+            <article class="step-card reveal-card">
+              <span class="step-num">1</span>
+              <div>
+                <h3>Pair Once as a Linked Device</h3>
+                <p>Scan the QR code in <strong>Settings</strong> using native <code>whatsmeow</code>. No fragile browser automation, no DOM breakage, plus a live Protocol Trace viewer and <code>--debug</code> flag when you want to verify 2-tick delivery receipts.</p>
+              </div>
+            </article>
+
+            <article class="step-card reveal-card">
+              <span class="step-num">2</span>
+              <div>
+                <h3>Curate Warm Personal Lists</h3>
+                <p>Organize Family, Friends, and Work lists with cached WhatsApp profile avatars, multi-search contact picking, CSV import/export, and custom <code>{{name}}</code> salutations like <em>"Amma"</em> or <em>"Dr. Rao"</em>.</p>
+              </div>
+            </article>
+
+            <article class="step-card reveal-card">
+              <span class="step-num">3</span>
+              <div>
+                <h3>Compose with AI Art, Markdown &amp; Spintax</h3>
+                <p>Use <code>{Good morning|Happy {{day}}|Warm wishes} {{name}}!</code>, WhatsApp formatting (<code>*bold*</code>, <code>_italic_</code>, <code>~strike~</code>), an emoji popover, and Gemini AI daily art or <code>Ctrl+V</code> paste (auto-normalized to WhatsApp JPEG).</p>
+              </div>
+            </article>
+
+            <article class="step-card reveal-card">
+              <span class="step-num">4</span>
+              <div>
+                <h3>Send Calmly with Human Pacing</h3>
+                <p>Randomized inter-message delays (<code>18–45s</code>), batch cool-down pauses (<code>2–4m</code> every 10 sends), live Pause/Resume/Abort queue tracking, duplicate-today protection, and automatic shutdown when you close the browser tab.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Built for Privacy, Portability &amp; Reliability</h2>
+            <p>Everything lives in one self-contained Go binary and a single portable <code>./data/</code> folder next to it.</p>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal-card">
+            <div class="feature-badge" aria-hidden="true">&#x1F517;</div>
+            <h3>Native Protocol + Trace Viewer</h3>
+            <p>Powered by <code>whatsmeow</code> with reporting tokens, persistent retry store, delivery receipt logging (<code>✓✓</code>), and an optional <code>--debug</code> / Settings trace panel.</p>
+          </article>
+
+          <article class="feature-card reveal-card">
+            <div class="feature-badge" aria-hidden="true">&#x1F465;</div>
+            <h3>Multi-Search Picker &amp; Avatars</h3>
+            <p>Search multiple contacts or groups without losing checked selections, preview cached profile photos locally, and edit per-recipient salutations.</p>
+          </article>
+
+          <article class="feature-card reveal-card">
+            <div class="feature-badge" aria-hidden="true">&#x2728;</div>
+            <h3>Spintax, Markdown &amp; Emojis</h3>
+            <p>Rotate natural openers per contact, apply WhatsApp Markdown shortcuts (<code>Ctrl+B</code> / <code>Ctrl+I</code>), and insert frequent emojis from a lightweight popover.</p>
+          </article>
+
+          <article class="feature-card reveal-card">
+            <div class="feature-badge" aria-hidden="true">&#x1F3A8;</div>
+            <h3>Gemini Daily Art &amp; Auto JPEG</h3>
+            <p>Generate one sunlit illustration per day with Google AI Studio or paste any WebP/PNG with <code>Ctrl+V</code> — automatically converted to WhatsApp-safe JPEG.</p>
+          </article>
+
+          <article class="feature-card reveal-card">
+            <div class="feature-badge" aria-hidden="true">&#x1F6E1;&#xFE0F;</div>
+            <h3>Human Pacing &amp; Daily Guard</h3>
+            <p>Simulated typing indicator, randomized delays, batch cool-down pauses, and automatic "already sent today" flags help keep mornings safe and natural.</p>
+          </article>
+
+          <article class="feature-card reveal-card">
+            <div class="feature-badge" aria-hidden="true">&#x1F512;</div>
+            <h3>Zero Cloud &middot; 127.0.0.1 Only</h3>
+            <p>Binds strictly to loopback with a per-run CSRF token, pure-Go SQLite storage, persistent Compose drafts, and automatic process exit on tab close.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- REAL APP SCREENSHOTS -->
+    <section id="screenshots" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Inside the App</h2>
+            <p>Clean dark and light modes embedded straight inside the executable — click any screen to enlarge.</p>
+          </div>
+        </div>
+
+        <div class="shots-grid">
+          <figure class="shot-card reveal-card">
+            <button
+              type="button"
+              class="shot-btn"
+              data-lightbox-src="screenshots/compose-dark.png"
+              data-lightbox-title="Compose &amp; Send (Dark Mode)"
+              aria-label="Enlarge Compose and Send dark mode screenshot"
+            >
+              <img src="screenshots/compose-dark.png" alt="myWA Compose and Send screen in Dark Mode" width="1024" height="716" loading="lazy">
+            </button>
+            <figcaption>
+              <strong>Compose &amp; Send (Dark Mode)</strong>
+              <span>Collapsible cards, Gemini AI art, spintax, Markdown &amp; preview</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card reveal-card">
+            <button
+              type="button"
+              class="shot-btn"
+              data-lightbox-src="screenshots/lists-light.png"
+              data-lightbox-title="Lists &amp; Contacts (Light Mode)"
+              aria-label="Enlarge Lists and Contacts light mode screenshot"
+            >
+              <img src="screenshots/lists-light.png" alt="myWA Lists and Contacts screen in Light Mode" width="1024" height="640" loading="lazy">
+            </button>
+            <figcaption>
+              <strong>Lists &amp; Contacts (Light Mode)</strong>
+              <span>Cached contact avatars, custom <code>{{name}}</code> salutations &amp; CSV sync</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card reveal-card">
+            <button
+              type="button"
+              class="shot-btn"
+              data-lightbox-src="screenshots/help-brochure.png"
+              data-lightbox-title="Built-in Quick Guide &amp; Help Brochure"
+              aria-label="Enlarge built-in Help Brochure modal screenshot"
+            >
+              <img src="screenshots/help-brochure.png" alt="myWA built-in Quick Guide and Help Brochure modal" width="1024" height="640" loading="lazy">
+            </button>
+            <figcaption>
+              <strong>Built-in Quick Guide</strong>
+              <span>Instant setup brochure accessible right from the app top bar</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTALL -->
+    <section id="install" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Quick Install &amp; Cross-Platform Build</h2>
+            <p>Pure Go (<code>CGO_ENABLED=0</code>) — run the portable binary directly or install desktop shortcuts in one command.</p>
+          </div>
+        </div>
+
+        <div class="install-card reveal-card">
+          <div class="tab-row" role="tablist" aria-label="Operating system install commands">
+            <button type="button" class="os-tab" role="tab" aria-selected="true" data-os="linux">Linux</button>
+            <button type="button" class="os-tab" role="tab" aria-selected="false" data-os="windows">Windows</button>
+            <button type="button" class="os-tab" role="tab" aria-selected="false" data-os="macos">macOS</button>
+            <button type="button" class="os-tab" role="tab" aria-selected="false" data-os="source">From Source</button>
+          </div>
+
+          <div class="code-wrap">
+            <pre id="install-code" class="code-block"><code># Install desktop entry + launcher icon (~/.local/share/mywa)
+./install/install-linux.sh
+
+# Or run portable directly (stores data in ./data/)
+./dist/mywa-linux-amd64
+
+# Optional verbose WhatsApp protocol trace mode:
+./dist/mywa-linux-amd64 --debug</code></pre>
+            <button type="button" id="btn-copy-install" class="btn btn-sm copy-btn">Copy</button>
+          </div>
+          <p id="install-note" class="install-notes">
+            Use <code>--in-place</code> with <code>install-linux.sh</code> to point the launcher straight at <code>dist/mywa-linux-amd64</code> and keep your existing <code>dist/data/</code>.
+          </p>
+          <p class="install-notes">
+            <strong>Verify &amp; First Launch:</strong> GitHub Releases include <code>SHA256SUMS.txt</code> and GitHub Build Provenance Attestations (<code>gh attestation verify &lt;archive&gt; --owner crysanthus</code>). Because releases are unsigned open-source builds, Windows SmartScreen users can click <em>More info &rarr; Run anyway</em>, and macOS users can allow <code>myWA.app</code> under <em>System Settings &rarr; Privacy &amp; Security &rarr; Open Anyway</em>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUPPORT -->
+    <section id="support" class="section">
+      <div class="container">
+        <div class="support-card reveal-card">
+          <div class="support-left">
+            <img src="assets/dark-chocolate.svg" alt="Happy cartoon dark chocolate bar" width="56" height="56" loading="lazy">
+            <div>
+              <h2>Buy me a Dark Chocolate Bar</h2>
+              <p>No subscriptions, no ads, no telemetry. If <strong>myWA</strong> brightens your mornings and saves you time, a bar of dark chocolate keeps the updates coming!</p>
+            </div>
+          </div>
+          <a class="btn btn-primary" href="https://www.paypal.com/donate/?business=A6ARG7UGPSFD2&amp;no_recurring=0&amp;item_name=Buy+me+a+Dark+Chocolate+Bar+for+myWA%21&amp;currency_code=USD" target="_blank" rel="noreferrer">
+            Donate via PayPal
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>&copy; 2026 <a href="mailto:crysanthus@gmail.com">crysanthus@gmail.com</a> &middot; Distributed under the <a href="https://github.com/crysanthus/myWA/blob/main/LICENSE" target="_blank" rel="noreferrer">MIT License</a></div>
+      <div class="footer-warning" role="alert">
+        <svg class="warning-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+          <path d="M12 9v4"/>
+          <path d="M12 17h.01"/>
+        </svg>
+        <p class="disclaimer">
+          <strong>Important WhatsApp Account Warning:</strong> <code>myWA</code> is built strictly for personal greetings to family, friends, and acquaintances who know you. Sending rapid, high-volume, or unsolicited automated messages violates WhatsApp&rsquo;s Terms of Service and can get your phone number <strong>temporarily or permanently banned</strong>. Always keep daily volumes modest and delays conservative.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHT-DISMISS MODAL LIGHTBOX -->
+  <dialog id="lightbox-dialog" class="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+    <div class="lightbox-bar">
+      <h2 id="lightbox-caption">Preview</h2>
+      <form method="dialog">
+        <button type="submit" class="btn btn-sm">Close</button>
+      </form>
+    </div>
+    <img id="lightbox-image" class="lightbox-img" src="" alt="">
+  </dialog>
+
+  <script>
+    (() => {
+      const INSTALL_SNIPPETS = {
+        linux: {
+          code: `# Install desktop entry + launcher icon (~/.local/share/mywa)\n./install/install-linux.sh\n\n# Or run portable directly (stores data in ./data/)\n./dist/mywa-linux-amd64\n\n# Optional verbose WhatsApp protocol trace mode:\n./dist/mywa-linux-amd64 --debug`,
+          note: "Use --in-place with install-linux.sh to point the launcher straight at dist/mywa-linux-amd64 and preserve dist/data/."
+        },
+        windows: {
+          code: `:: Double-click installer for Start Menu & Desktop shortcuts\ninstall\\Install-myWA-Windows.bat\n\n:: Or run the GUI binary directly (zero console window)\ndist\\mywa-windows-amd64.exe`,
+          note: "mywa-windows-amd64.exe embeds a multi-resolution .ico icon and stores data cleanly next to the executable."
+        },
+        macos: {
+          code: `# Install myWA.app bundle into ~/Applications\n./install/install-macos.sh\n\n# Or install system-wide into /Applications\n./install/install-macos.sh --system`,
+          note: "Both Apple Silicon (arm64) and Intel (amd64) macOS .app bundles include AppIcon.icns."
+        },
+        source: {
+          code: `# Requires Go 1.23+ (CGO_ENABLED=0 — no C toolchain needed)\nmake test && make vet\n\n# Build all Linux, Windows & macOS binaries + .app bundles\n./build.sh`,
+          note: "All release binaries are stripped with -trimpath -ldflags=\"-s -w\" to stay around ~19 MB."
+        }
+      };
+
+      const codeEl = document.querySelector("#install-code code");
+      const noteEl = document.getElementById("install-note");
+      document.querySelectorAll(".os-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const key = tab.dataset.os;
+          const info = INSTALL_SNIPPETS[key];
+          if (!info) return;
+          document.querySelectorAll(".os-tab").forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+          codeEl.textContent = info.code;
+          noteEl.textContent = info.note;
+        });
+      });
+
+      const copyBtn = document.getElementById("btn-copy-install");
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(codeEl.textContent || "");
+          copyBtn.textContent = "Copied!";
+          setTimeout(() => { copyBtn.textContent = "Copy"; }, 1600);
+        } catch (_) {}
+      });
+
+      // Lightbox Dialog with Safari closedby="any" fallback
+      const dialog = document.getElementById("lightbox-dialog");
+      const lbImg = document.getElementById("lightbox-image");
+      const lbCaption = document.getElementById("lightbox-caption");
+
+      document.querySelectorAll("[data-lightbox-src]").forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          lbImg.src = trigger.dataset.lightboxSrc;
+          const imgInside = trigger.querySelector("img");
+          lbImg.alt = imgInside ? imgInside.alt : (trigger.dataset.lightboxTitle || "Preview");
+          lbCaption.textContent = trigger.dataset.lightboxTitle || "Preview";
+          dialog.showModal();
+        });
+      });
+
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        dialog.addEventListener("click", (event) => {
+          if (event.target !== dialog) return;
+          const rect = dialog.getBoundingClientRect();
+          const inContent =
+            rect.top <= event.clientY &&
+            event.clientY <= rect.top + rect.height &&
+            rect.left <= event.clientX &&
+            event.clientX <= rect.left + rect.width;
+          if (!inContent) dialog.close();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="cocoa" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5D3A29"/>
+      <stop offset="55%" stop-color="#3E2216"/>
+      <stop offset="100%" stop-color="#28140C"/>
+    </linearGradient>
+    <linearGradient id="foil" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="55%" stop-color="#F5B731"/>
+      <stop offset="100%" stop-color="#C98718"/>
+    </linearGradient>
+  </defs>
+  <!-- Chocolate bar with cartoon bite missing at top-right -->
+  <path
+    d="M15 7 H39 A4.5 4.5 0 0 0 43 13 A4.5 4.5 0 0 0 49 18 A4.5 4.5 0 0 0 51 25 V54 A4 4 0 0 1 47 58 H15 A4 4 0 0 1 11 54 V11 A4 4 0 0 1 15 7 Z"
+    fill="url(#cocoa)"
+    stroke="#1E0E08"
+    stroke-width="1.8"/>
+  <!-- Chocolate squares -->
+  <rect x="14.5" y="10.5" width="14" height="10" rx="2" fill="#4E2E1F" stroke="#2A150D" stroke-width="1"/>
+  <rect x="31.5" y="10.5" width="9.5" height="10" rx="2" fill="#4E2E1F" stroke="#2A150D" stroke-width="1"/>
+  <rect x="14.5" y="23" width="14" height="10" rx="2" fill="#4E2E1F" stroke="#2A150D" stroke-width="1"/>
+  <rect x="31.5" y="23" width="14" height="10" rx="2" fill="#4E2E1F" stroke="#2A150D" stroke-width="1"/>
+  <!-- Cheeky winking face on chocolate -->
+  <circle cx="22.5" cy="27.2" r="1.7" fill="#FFF7E6"/>
+  <path d="M35.5 27.2 Q38 25 40.5 27.2" fill="none" stroke="#FFF7E6" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M26 30.8 Q31 34.4 36 30.8" fill="none" stroke="#FFD166" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Crinkled golden foil wrapper -->
+  <path
+    d="M10.5 36.5 L18 33.5 L25 37 L32.5 33.5 L40 37 L47.5 34 L52 36.8 V55 A4 4 0 0 1 48 59 H14.5 A4 4 0 0 1 10.5 55 Z"
+    fill="url(#foil)"
+    stroke="#8A5A0A"
+    stroke-width="1.6"
+    stroke-linejoin="round"/>
+  <!-- Red/emerald cocoa band -->
+  <rect x="11.2" y="42.5" width="40" height="11" rx="1.5" fill="#16804B"/>
+  <text x="31.2" y="50.4" text-anchor="middle" font-family="system-ui, sans-serif" font-size="6.8" font-weight="800" fill="#FFF7E6">85% DARK</text>
+</svg>
