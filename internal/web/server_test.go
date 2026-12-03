@@ -7,6 +7,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -314,5 +315,98 @@ func TestWATraceEndpointsAndCSRF(t *testing.T) {
 	clrResp.Body.Close()
 	if clrResp.StatusCode != http.StatusOK || len(got.Entries) != 0 {
 		t.Fatalf("expected 0 entries after clear, got status=%d entries=%d", clrResp.StatusCode, len(got.Entries))
+	}
+}
+
+func TestStaticAssetsMIMECacheAndCrossBrowserCSS(t *testing.T) {
+	tmp := t.TempDir()
+	store, err := db.Open(filepath.Join(tmp, "mywa.db"))
+	if err != nil {
+		t.Fatalf("open db: %v", err)
+	}
+	defer store.Close()
+
+	mediaDir := filepath.Join(tmp, "media")
+	geminiCli := gemini.NewClient(store, mediaDir)
+	runner := scheduler.NewRunner(nil, store)
+
+	srv, err := NewServer(store, nil, geminiCli, runner, tmp, mediaDir)
+	if err != nil {
+		t.Fatalf("NewServer: %v", err)
+	}
+
+	ts := httptest.NewServer(srv.Handler())
+	defer ts.Close()
+
+	type assetCheck struct {
+		path string
+		mime string
+	}
+	for _, tc := range []assetCheck{
+		{path: "/styles.css", mime: "text/css"},
+		{path: "/app.js", mime: "text/javascript"},
+		{path: "/favicon.svg", mime: "image/svg+xml"},
+		{path: "/logo.svg", mime: "image/svg+xml"},
+	} {
+		resp, err := http.Get(ts.URL + tc.path)
+		if err != nil {
+			t.Fatalf("GET %s: %v", tc.path, err)
+		}
+		body, err := io.ReadAll(resp.Body)
+		resp.Body.Close()
+		if err != nil {
+			t.Fatalf("read %s: %v", tc.path, err)
+		}
+		if resp.StatusCode != http.StatusOK {
+			t.Fatalf("GET %s status=%d", tc.path, resp.StatusCode)
+		}
+		if ct := resp.Header.Get("Content-Type"); !strings.Contains(ct, tc.mime) {
+			t.Fatalf("GET %s Content-Type=%q, want substring %q", tc.path, ct, tc.mime)
+		}
+		if cc := resp.Header.Get("Cache-Control"); cc != "no-cache" {
+			t.Fatalf("GET %s Cache-Control=%q, want no-cache", tc.path, cc)
+		}
+		if tc.path == "/styles.css" {
+			css := string(body)
+			for _, forbidden := range []string{"light-dark(", "&:has("} {
+				if strings.Contains(css, forbidden) {
+					t.Fatalf("styles.css must not contain %q", forbidden)
+				}
+			}
+			for _, required := range []string{
+				"@media (prefers-color-scheme: dark)",
+				`:root[data-theme="dark"]`,
+				`:root[data-theme="light"]`,
+				"@media (forced-colors: active)",
+				"@media (prefers-contrast: more)",
+				"-webkit-mask:",
+				"@supports not selector(:popover-open)",
+			} {
+				if !strings.Contains(css, required) {
+					t.Fatalf("styles.css missing required cross-browser rule %q", required)
+				}
+			}
+		}
+	}
+
+	docsCSSBytes, err := os.ReadFile(filepath.Join("..", "..", "docs", "styles.css"))
+	if err != nil {
+		t.Fatalf("read docs/styles.css: %v", err)
+	}
+	docsCSS := string(docsCSSBytes)
+	for _, forbidden := range []string{"light-dark(", "&:has("} {
+		if strings.Contains(docsCSS, forbidden) {
+			t.Fatalf("docs/styles.css must not contain %q", forbidden)
+		}
+	}
+	for _, required := range []string{
+		"@media (prefers-color-scheme: dark)",
+		"@media (forced-colors: active)",
+		"@media (prefers-contrast: more)",
+		"-webkit-backdrop-filter:",
+	} {
+		if !strings.Contains(docsCSS, required) {
+			t.Fatalf("docs/styles.css missing required cross-browser rule %q", required)
+		}
 	}
 }

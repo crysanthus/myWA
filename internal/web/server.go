@@ -135,6 +135,17 @@ func (s *Server) routes() {
 			_, _ = w.Write(s.indexHTML)
 			return
 		}
+		switch strings.ToLower(filepath.Ext(r.URL.Path)) {
+		case ".css":
+			w.Header().Set("Content-Type", "text/css; charset=utf-8")
+			w.Header().Set("Cache-Control", "no-cache")
+		case ".js":
+			w.Header().Set("Content-Type", "text/javascript; charset=utf-8")
+			w.Header().Set("Cache-Control", "no-cache")
+		case ".svg":
+			w.Header().Set("Content-Type", "image/svg+xml")
+			w.Header().Set("Cache-Control", "no-cache")
+		}
 		fileSrv.ServeHTTP(w, r)
 	})
 

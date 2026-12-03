@@ -6,7 +6,15 @@
   <meta name="color-scheme" content="light dark">
   <script>
     try {
-      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark";
+      var savedScheme = localStorage.getItem("color-scheme");
+      var metaScheme = document.querySelector('meta[name="color-scheme"]');
+      if (savedScheme === "light" || savedScheme === "dark") {
+        document.documentElement.setAttribute("data-theme", savedScheme);
+        if (metaScheme) metaScheme.content = savedScheme;
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+        if (metaScheme) metaScheme.content = "light dark";
+      }
     } catch (_) {}
   </script>
   <title>myWA — Personal WhatsApp Daily Greetings</title>
@@ -520,7 +528,7 @@
                 </div>
                 <div class="stack-form">
                   <label>
-                    Google AI Studio API Key (<a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Get key</a>)
+                    <span>Google AI Studio API Key (<a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Get key</a>)</span>
                     <div class="inline-actions">
                       <input type="password" id="set-gemini-key" autocomplete="off" placeholder="Paste API key to set or replace">
                       <button type="button" id="btn-clear-api-key" class="btn btn-icon btn-sm btn-ghost" aria-label="Clear saved API key" title="Clear saved API key" hidden>
@@ -554,7 +562,7 @@
                   </label>
 
                   <label>
-                    Default Daily Image Prompt (supports <code>{{day}}</code> and <code>{{date}}</code>)
+                    <span>Default Daily Image Prompt (supports <code>{{day}}</code> and <code>{{date}}</code>)</span>
                     <textarea id="set-gemini-prompt" rows="3"></textarea>
                   </label>
 

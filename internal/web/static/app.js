@@ -128,8 +128,13 @@
     };
     for (const dialog of document.querySelectorAll('dialog[closedby="any"]')) {
       let pressedOutside = false;
-      dialog.addEventListener("pointerdown", (e) => { pressedOutside = outside(e, dialog); });
-      dialog.addEventListener("pointerup", (e) => { if (pressedOutside && outside(e, dialog)) dialog.close(); });
+      dialog.addEventListener("pointerdown", (e) => { pressedOutside = dialog.open && outside(e, dialog); });
+      dialog.addEventListener("pointercancel", () => { pressedOutside = false; });
+      dialog.addEventListener("pointerup", (e) => {
+        const shouldClose = pressedOutside && dialog.open && outside(e, dialog);
+        pressedOutside = false;
+        if (shouldClose) dialog.close();
+      });
     }
   }
 
@@ -200,11 +205,23 @@
   const colorMeta = document.querySelector('meta[name="color-scheme"]');
   const sysQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
+  function applyColorScheme(choice) {
+    const normalized = choice === "light" || choice === "dark" ? choice : "system";
+    if (normalized === "system") {
+      document.documentElement.removeAttribute("data-theme");
+      if (colorMeta) colorMeta.content = "light dark";
+    } else {
+      document.documentElement.setAttribute("data-theme", normalized);
+      if (colorMeta) colorMeta.content = normalized;
+    }
+  }
+
   function updateThemeUI() {
     const sysLabel = sysQuery.matches ? "dark" : "light";
     setButtonHint(document.getElementById("btn-theme-system"), `System theme (currently ${sysLabel})`);
     let stored = "system";
     try { stored = localStorage.getItem("color-scheme") || "system"; } catch (_) {}
+    applyColorScheme(stored);
     document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
       btn.setAttribute("aria-pressed", String(btn.dataset.themeChoice === stored));
     });
@@ -217,18 +234,19 @@
         if (choice === "system") localStorage.removeItem("color-scheme");
         else localStorage.setItem("color-scheme", choice);
       } catch (_) {}
-      colorMeta.content = choice === "system" ? "light dark" : choice;
+      applyColorScheme(choice);
       updateThemeUI();
     });
   });
 
   window.addEventListener("storage", (e) => {
     if (e.key === "color-scheme") {
-      colorMeta.content = e.newValue ?? "light dark";
+      applyColorScheme(e.newValue || "system");
       updateThemeUI();
     }
   });
-  sysQuery.addEventListener("change", updateThemeUI);
+  if (sysQuery.addEventListener) sysQuery.addEventListener("change", updateThemeUI);
+  else if (sysQuery.addListener) sysQuery.addListener(updateThemeUI);
   updateThemeUI();
 
   // --- WhatsApp Connection State ---
@@ -1113,24 +1131,71 @@
 
   const emojiPopover = document.getElementById("emoji-popover");
   const emojiBtn = document.getElementById("btn-emoji-picker");
-  emojiPopover.addEventListener("toggle", (e) => {
-    if (e.newState !== "open") return;
-    renderEmojiPicker();
-    if (!CSS.supports("position-area", "block-end")) {
-      const r = emojiBtn.getBoundingClientRect();
-      const popW = Math.min(320, window.innerWidth * 0.92);
-      const left = Math.max(8, Math.min(r.left, window.innerWidth - popW - 8));
-      const spaceBelow = window.innerHeight - r.bottom - 12;
-      emojiPopover.style.left = `${left}px`;
-      if (spaceBelow >= 240 || spaceBelow >= r.top) {
-        emojiPopover.style.top = `${r.bottom + 6}px`;
-        emojiPopover.style.bottom = "auto";
-      } else {
-        emojiPopover.style.top = "auto";
-        emojiPopover.style.bottom = `${window.innerHeight - r.top + 6}px`;
-      }
+
+  function positionEmojiPopover() {
+    const r = emojiBtn.getBoundingClientRect();
+    const popW = emojiPopover.offsetWidth || Math.min(320, window.innerWidth * 0.92);
+    const popH = emojiPopover.offsetHeight || 260;
+    const left = Math.max(8, Math.min(r.left, window.innerWidth - popW - 8));
+    const spaceBelow = window.innerHeight - r.bottom - 12;
+    emojiPopover.style.left = `${left}px`;
+    emojiPopover.style.right = "auto";
+    if (spaceBelow >= popH || spaceBelow >= r.top) {
+      emojiPopover.style.top = `${Math.min(r.bottom + 6, Math.max(8, window.innerHeight - popH - 8))}px`;
+      emojiPopover.style.bottom = "auto";
+    } else {
+      emojiPopover.style.top = "auto";
+      emojiPopover.style.bottom = `${Math.max(8, window.innerHeight - r.top + 6)}px`;
     }
-  });
+  }
+
+  if ("popover" in HTMLElement.prototype) {
+    const useAnchorFallback = !CSS.supports("position-area", "block-end");
+    emojiPopover.addEventListener("toggle", (e) => {
+      if (e.newState === "open") {
+        renderEmojiPicker();
+        if (useAnchorFallback) {
+          positionEmojiPopover();
+          window.addEventListener("resize", positionEmojiPopover);
+          window.addEventListener("scroll", positionEmojiPopover, true);
+        }
+      } else if (useAnchorFallback) {
+        window.removeEventListener("resize", positionEmojiPopover);
+        window.removeEventListener("scroll", positionEmojiPopover, true);
+      }
+    });
+  } else {
+    const closeEmojiFallback = () => {
+      if (!emojiPopover.classList.contains("is-popover-open")) return;
+      emojiPopover.classList.remove("is-popover-open");
+      emojiBtn.setAttribute("aria-expanded", "false");
+      window.removeEventListener("resize", positionEmojiPopover);
+      window.removeEventListener("scroll", positionEmojiPopover, true);
+    };
+    emojiBtn.setAttribute("aria-expanded", "false");
+    emojiBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = !emojiPopover.classList.contains("is-popover-open");
+      if (willOpen) {
+        renderEmojiPicker();
+        emojiPopover.classList.add("is-popover-open");
+        emojiBtn.setAttribute("aria-expanded", "true");
+        positionEmojiPopover();
+        window.addEventListener("resize", positionEmojiPopover);
+        window.addEventListener("scroll", positionEmojiPopover, true);
+      } else {
+        closeEmojiFallback();
+      }
+    });
+    document.addEventListener("pointerdown", (e) => {
+      if (!emojiPopover.contains(e.target) && e.target !== emojiBtn && !emojiBtn.contains(e.target)) {
+        closeEmojiFallback();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeEmojiFallback();
+    });
+  }
 
   // --- Preview & Start Campaign ---
   function getSelectedListIDs() {
@@ -1697,9 +1762,15 @@
     }
   });
 
-  // Progressive hint-popover tooltip upgrade where both interest invokers and anchor positioning work.
+  // Progressive hint-popover tooltip upgrade where interest invokers, popover="hint", and anchor positioning all work.
   function upgradeTooltips() {
-    if (!("interestForElement" in HTMLButtonElement.prototype) || !CSS.supports("position-area", "block-end")) {
+    const probe = document.createElement("div");
+    let supportsHint = false;
+    try {
+      probe.popover = "hint";
+      supportsHint = probe.popover === "hint";
+    } catch (_) {}
+    if (!("interestForElement" in HTMLButtonElement.prototype) || !supportsHint || !CSS.supports("position-area", "block-end")) {
       return;
     }
     document.querySelectorAll(".btn-icon[title]").forEach((btn, idx) => {
