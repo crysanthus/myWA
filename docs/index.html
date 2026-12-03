@@ -268,82 +268,172 @@
         <div class="section-head">
           <div>
             <h2>Download &amp; Quick Install</h2>
-            <p>Pure Go (<code>CGO_ENABLED=0</code>) — download the portable archive for your computer or install desktop shortcuts in seconds.</p>
+            <p>Pure Go (<code>CGO_ENABLED=0</code>) — download the standalone Windows <code>.exe</code>, full installer archives, or SHA-256 checksums directly below.</p>
           </div>
-          <span id="release-meta" class="pill">Latest release &middot; Direct downloads</span>
+          <div class="release-head-actions">
+            <span id="release-meta" class="pill">Latest release &middot; Direct downloads</span>
+            <a id="all-releases-link" class="btn btn-sm" href="https://github.com/crysanthus/myWA/releases" target="_blank" rel="noreferrer">All Releases</a>
+          </div>
         </div>
 
-        <div class="downloads-grid">
-          <article class="download-card reveal-card" data-os-card="windows">
-            <header>
-              <svg class="os-icon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
-                <path d="M3 4.4 10.9 3.3v7.8H3V4.4Zm8.9-1.2L21 2v9.1h-9.1V3.2ZM3 12.1h7.9v7.8L3 18.8v-6.7Zm8.9 0H21v9.1l-9.1-1.3v-7.8Z"/>
-              </svg>
-              <div class="dl-title-row">
-                <h3>Windows</h3>
-                <span class="os-badge" data-rec-badge hidden>Recommended</span>
-              </div>
-              <span class="dl-sub">Windows 10 / 11 (64-bit)</span>
-            </header>
-            <p>Portable GUI executable (<code>mywa-windows-amd64.exe</code>, zero console window) plus one-click Start Menu &amp; Desktop installer (<code>Install-myWA-Windows.bat</code>).</p>
-            <footer>
-              <a class="btn btn-primary dl-btn" href="https://github.com/crysanthus/myWA/releases/latest/download/mywa-windows-amd64.zip" data-asset="mywa-windows-amd64.zip">
-                Download Windows ZIP <span class="dl-size" data-size-for="mywa-windows-amd64.zip"></span>
-              </a>
-            </footer>
-          </article>
+        <div tabindex="0" role="region" aria-labelledby="downloads-table-caption" class="table-wrapper reveal-card">
+          <table class="downloads-table">
+            <caption id="downloads-table-caption" class="sr-only">myWA direct release downloads by platform, format, file name, contents, and file size</caption>
+            <thead>
+              <tr>
+                <th scope="col">Platform</th>
+                <th scope="col">Format</th>
+                <th scope="col">File</th>
+                <th scope="col">Includes / Notes</th>
+                <th scope="col" class="col-size">Size</th>
+                <th scope="col" class="col-action">Download</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="is-recommended" data-primary-os="windows">
+                <th scope="row">
+                  <div class="platform-cell">
+                    <svg class="os-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                      <path d="M3 4.4 10.9 3.3v7.8H3V4.4Zm8.9-1.2L21 2v9.1h-9.1V3.2ZM3 12.1h7.9v7.8L3 18.8v-6.7Zm8.9 0H21v9.1l-9.1-1.3v-7.8Z"/>
+                    </svg>
+                    <span>Windows</span>
+                    <span class="arch-tag">x64</span>
+                    <span class="os-badge" data-rec-badge>Recommended</span>
+                  </div>
+                </th>
+                <td><span class="fmt-pill fmt-zip">ZIP</span></td>
+                <td><code class="dl-filename">mywa-windows-amd64.zip</code></td>
+                <td>GUI <code>.exe</code> + Start Menu &amp; Desktop installer (<code>Install-myWA-Windows.bat</code>) + Uninstaller</td>
+                <td class="col-size" data-size-for="mywa-windows-amd64.zip">~7.4 MB</td>
+                <td class="col-action">
+                  <a class="btn btn-sm btn-primary dl-table-btn" href="https://github.com/crysanthus/myWA/releases/latest/download/mywa-windows-amd64.zip" aria-label="Download mywa-windows-amd64.zip">Download</a>
+                </td>
+              </tr>
 
-          <article class="download-card reveal-card" data-os-card="macos">
-            <header>
-              <svg class="os-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="12" rx="2"/>
-                <path d="M2 20h20"/>
-              </svg>
-              <div class="dl-title-row">
-                <h3>macOS</h3>
-                <span class="os-badge" data-rec-badge hidden>Recommended</span>
-              </div>
-              <span class="dl-sub">macOS 11+ (.app bundle)</span>
-            </header>
-            <p>Ready-to-run <code>myWA.app</code> bundle with AppIcon plus <code>install-macos.sh</code> helper for <code>~/Applications</code> or <code>/Applications</code>.</p>
-            <footer>
-              <a class="btn btn-primary dl-btn" href="https://github.com/crysanthus/myWA/releases/latest/download/mywa-macos-arm64.zip" data-asset="mywa-macos-arm64.zip">
-                Apple Silicon (M1&ndash;M4) <span class="dl-size" data-size-for="mywa-macos-arm64.zip"></span>
-              </a>
-              <a class="btn btn-sm dl-btn" href="https://github.com/crysanthus/myWA/releases/latest/download/mywa-macos-amd64.zip" data-asset="mywa-macos-amd64.zip">
-                Intel Mac (x64) <span class="dl-size" data-size-for="mywa-macos-amd64.zip"></span>
-              </a>
-            </footer>
-          </article>
+              <tr data-os-row="windows">
+                <th scope="row">
+                  <div class="platform-cell">
+                    <svg class="os-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                      <path d="M3 4.4 10.9 3.3v7.8H3V4.4Zm8.9-1.2L21 2v9.1h-9.1V3.2ZM3 12.1h7.9v7.8L3 18.8v-6.7Zm8.9 0H21v9.1l-9.1-1.3v-7.8Z"/>
+                    </svg>
+                    <span>Windows</span>
+                    <span class="arch-tag">x64 Portable</span>
+                  </div>
+                </th>
+                <td><span class="fmt-pill fmt-exe">EXE</span></td>
+                <td><code class="dl-filename">mywa-windows-amd64.exe</code></td>
+                <td>Standalone GUI executable &mdash; double-click to run directly, no unzip needed</td>
+                <td class="col-size" data-size-for="mywa-windows-amd64.exe">~19 MB</td>
+                <td class="col-action">
+                  <a class="btn btn-sm dl-table-btn" href="https://github.com/crysanthus/myWA/releases/latest/download/mywa-windows-amd64.exe" aria-label="Download mywa-windows-amd64.exe">Download</a>
+                </td>
+              </tr>
 
-          <article class="download-card reveal-card" data-os-card="linux">
-            <header>
-              <svg class="os-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="16" rx="2"/>
-                <path d="m7 10 3 2-3 2"/>
-                <path d="M13 14h4"/>
-              </svg>
-              <div class="dl-title-row">
-                <h3>Linux</h3>
-                <span class="os-badge" data-rec-badge hidden>Recommended</span>
-              </div>
-              <span class="dl-sub">Portable binary + desktop entry</span>
-            </header>
-            <p>Pure-Go zero-dependency executable plus <code>install-linux.sh</code> to create an application menu icon and launcher.</p>
-            <footer>
-              <a class="btn btn-primary dl-btn" href="https://github.com/crysanthus/myWA/releases/latest/download/mywa-linux-amd64.tar.gz" data-asset="mywa-linux-amd64.tar.gz">
-                Linux x64 (.tar.gz) <span class="dl-size" data-size-for="mywa-linux-amd64.tar.gz"></span>
-              </a>
-              <a class="btn btn-sm dl-btn" href="https://github.com/crysanthus/myWA/releases/latest/download/mywa-linux-arm64.tar.gz" data-asset="mywa-linux-arm64.tar.gz">
-                Linux ARM64 (.tar.gz) <span class="dl-size" data-size-for="mywa-linux-arm64.tar.gz"></span>
-              </a>
-            </footer>
-          </article>
-        </div>
+              <tr data-primary-os="macos">
+                <th scope="row">
+                  <div class="platform-cell">
+                    <svg class="os-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="12" rx="2"/>
+                      <path d="M2 20h20"/>
+                    </svg>
+                    <span>macOS</span>
+                    <span class="arch-tag">Apple Silicon</span>
+                    <span class="os-badge" data-rec-badge hidden>Recommended</span>
+                  </div>
+                </th>
+                <td><span class="fmt-pill fmt-zip">ZIP</span></td>
+                <td><code class="dl-filename">mywa-macos-arm64.zip</code></td>
+                <td><code>myWA.app</code> bundle (M1&ndash;M4) + <code>install-macos.sh</code> helper</td>
+                <td class="col-size" data-size-for="mywa-macos-arm64.zip">~6.9 MB</td>
+                <td class="col-action">
+                  <a class="btn btn-sm dl-table-btn" href="https://github.com/crysanthus/myWA/releases/latest/download/mywa-macos-arm64.zip" aria-label="Download mywa-macos-arm64.zip">Download</a>
+                </td>
+              </tr>
 
-        <div class="downloads-meta-bar">
-          <a class="btn btn-sm" href="https://github.com/crysanthus/myWA/releases/latest/download/SHA256SUMS.txt">Download SHA256SUMS.txt</a>
-          <a id="all-releases-link" class="btn btn-sm" href="https://github.com/crysanthus/myWA/releases" target="_blank" rel="noreferrer">View Release Notes &amp; All Releases</a>
+              <tr data-os-row="macos">
+                <th scope="row">
+                  <div class="platform-cell">
+                    <svg class="os-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="12" rx="2"/>
+                      <path d="M2 20h20"/>
+                    </svg>
+                    <span>macOS</span>
+                    <span class="arch-tag">Intel x64</span>
+                  </div>
+                </th>
+                <td><span class="fmt-pill fmt-zip">ZIP</span></td>
+                <td><code class="dl-filename">mywa-macos-amd64.zip</code></td>
+                <td><code>myWA.app</code> bundle (Intel) + <code>install-macos.sh</code> helper</td>
+                <td class="col-size" data-size-for="mywa-macos-amd64.zip">~7.4 MB</td>
+                <td class="col-action">
+                  <a class="btn btn-sm dl-table-btn" href="https://github.com/crysanthus/myWA/releases/latest/download/mywa-macos-amd64.zip" aria-label="Download mywa-macos-amd64.zip">Download</a>
+                </td>
+              </tr>
+
+              <tr data-primary-os="linux">
+                <th scope="row">
+                  <div class="platform-cell">
+                    <svg class="os-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="16" rx="2"/>
+                      <path d="m7 10 3 2-3 2"/>
+                      <path d="M13 14h4"/>
+                    </svg>
+                    <span>Linux</span>
+                    <span class="arch-tag">x64</span>
+                    <span class="os-badge" data-rec-badge hidden>Recommended</span>
+                  </div>
+                </th>
+                <td><span class="fmt-pill fmt-tar">TAR.GZ</span></td>
+                <td><code class="dl-filename">mywa-linux-amd64.tar.gz</code></td>
+                <td>Portable binary + <code>install-linux.sh</code> desktop icon launcher</td>
+                <td class="col-size" data-size-for="mywa-linux-amd64.tar.gz">~7.3 MB</td>
+                <td class="col-action">
+                  <a class="btn btn-sm dl-table-btn" href="https://github.com/crysanthus/myWA/releases/latest/download/mywa-linux-amd64.tar.gz" aria-label="Download mywa-linux-amd64.tar.gz">Download</a>
+                </td>
+              </tr>
+
+              <tr data-os-row="linux">
+                <th scope="row">
+                  <div class="platform-cell">
+                    <svg class="os-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="16" rx="2"/>
+                      <path d="m7 10 3 2-3 2"/>
+                      <path d="M13 14h4"/>
+                    </svg>
+                    <span>Linux</span>
+                    <span class="arch-tag">ARM64</span>
+                  </div>
+                </th>
+                <td><span class="fmt-pill fmt-tar">TAR.GZ</span></td>
+                <td><code class="dl-filename">mywa-linux-arm64.tar.gz</code></td>
+                <td>Portable binary (Raspberry Pi / ARM64) + <code>install-linux.sh</code></td>
+                <td class="col-size" data-size-for="mywa-linux-arm64.tar.gz">~6.6 MB</td>
+                <td class="col-action">
+                  <a class="btn btn-sm dl-table-btn" href="https://github.com/crysanthus/myWA/releases/latest/download/mywa-linux-arm64.tar.gz" aria-label="Download mywa-linux-arm64.tar.gz">Download</a>
+                </td>
+              </tr>
+
+              <tr data-os-row="checksums">
+                <th scope="row">
+                  <div class="platform-cell">
+                    <svg class="os-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+                      <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                    <span>Verification</span>
+                    <span class="arch-tag">SHA-256</span>
+                  </div>
+                </th>
+                <td><span class="fmt-pill fmt-txt">TXT</span></td>
+                <td><code class="dl-filename">SHA256SUMS.txt</code></td>
+                <td>SHA-256 verification hashes for all release files</td>
+                <td class="col-size" data-size-for="SHA256SUMS.txt">&lt; 1 KB</td>
+                <td class="col-action">
+                  <a class="btn btn-sm dl-table-btn" href="https://github.com/crysanthus/myWA/releases/latest/download/SHA256SUMS.txt" aria-label="Download SHA256SUMS.txt">Download</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
         <div id="install" class="install-card reveal-card">
@@ -355,16 +445,15 @@
           </div>
 
           <div class="code-wrap">
-            <pre id="install-code" class="code-block"><code>:: 1. Extract mywa-windows-amd64.zip
-:: 2. Double-click installer for Start Menu & Desktop shortcuts:
+            <pre id="install-code" class="code-block"><code>:: Option A (Full Installer ZIP): Extract mywa-windows-amd64.zip &amp; double-click:
 Install-myWA-Windows.bat
 
-:: Or run the portable GUI executable directly (zero console window):
-mywa-windows-amd64.exe</code></pre>
+:: Option B (Standalone Portable EXE): Download mywa-windows-amd64.exe &amp; run directly!
+:: Stores ./data/ next to the executable with zero console window.</code></pre>
             <button type="button" id="btn-copy-install" class="btn btn-sm copy-btn">Copy</button>
           </div>
           <p id="install-note" class="install-notes">
-            Extract mywa-windows-amd64.zip and run Install-myWA-Windows.bat for Start Menu &amp; Desktop shortcuts, or launch mywa-windows-amd64.exe directly (stores data next to the executable).
+            Download mywa-windows-amd64.zip for the Start Menu &amp; Desktop installer, or grab mywa-windows-amd64.exe directly to run with zero setup.
           </p>
           <p class="install-notes">
             <strong>Verify &amp; First Launch:</strong> GitHub Releases include <code>SHA256SUMS.txt</code> and GitHub Build Provenance Attestations (<code>gh attestation verify &lt;archive&gt; --owner crysanthus</code>). Because releases are unsigned open-source builds, Windows SmartScreen users can click <em>More info &rarr; Run anyway</em>, and macOS users can allow <code>myWA.app</code> under <em>System Settings &rarr; Privacy &amp; Security &rarr; Open Anyway</em>.
@@ -424,8 +513,8 @@ mywa-windows-amd64.exe</code></pre>
       const RELEASE_BASE = "https://github.com/crysanthus/myWA/releases/latest/download/";
       const INSTALL_SNIPPETS = {
         windows: {
-          code: `:: 1. Extract mywa-windows-amd64.zip\n:: 2. Double-click installer for Start Menu & Desktop shortcuts:\nInstall-myWA-Windows.bat\n\n:: Or run the portable GUI executable directly (zero console window):\nmywa-windows-amd64.exe`,
-          note: "Extract mywa-windows-amd64.zip and run Install-myWA-Windows.bat for Start Menu & Desktop shortcuts, or launch mywa-windows-amd64.exe directly (stores data next to the executable)."
+          code: `:: Option A (Full Installer ZIP): Extract mywa-windows-amd64.zip & double-click:\nInstall-myWA-Windows.bat\n\n:: Option B (Standalone Portable EXE): Download mywa-windows-amd64.exe & run directly!\n:: Stores ./data/ next to the executable with zero console window.`,
+          note: "Download mywa-windows-amd64.zip for the Start Menu & Desktop installer, or grab mywa-windows-amd64.exe directly to run with zero setup."
         },
         macos: {
           code: `# 1. Extract the downloaded archive (use mywa-macos-amd64.zip on Intel Macs)\nunzip mywa-macos-arm64.zip\n\n# 2. Install myWA.app into ~/Applications (or pass --system for /Applications)\n./install-macos.sh`,
@@ -497,12 +586,20 @@ mywa-windows-amd64.exe</code></pre>
         heroDownloadBtn.textContent = heroTarget.label;
       }
 
-      document.querySelectorAll("[data-os-card]").forEach((card) => {
-        const match = card.dataset.osCard === detectedOS;
-        card.classList.toggle("is-recommended", match);
-        const badge = card.querySelector("[data-rec-badge]");
+      document.querySelectorAll("tr[data-primary-os]").forEach((row) => {
+        const match = row.dataset.primaryOs === detectedOS;
+        row.classList.toggle("is-recommended", match);
+        const badge = row.querySelector("[data-rec-badge]");
         if (badge) badge.hidden = !match;
+        const btn = row.querySelector(".dl-table-btn");
+        if (btn) btn.classList.toggle("btn-primary", match);
       });
+
+      function formatBytes(bytes) {
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1048576) return `${(bytes / 1024).toFixed(1)} KB`;
+        return `${(bytes / 1048576).toFixed(1)} MB`;
+      }
 
       async function loadLatestReleaseMetadata() {
         try {
@@ -545,7 +642,7 @@ mywa-windows-amd64.exe</code></pre>
             document.querySelectorAll("[data-size-for]").forEach((el) => {
               const bytes = sizeByName.get(el.dataset.sizeFor);
               if (typeof bytes === "number" && bytes > 0) {
-                el.textContent = `(${(bytes / (1024 * 1024)).toFixed(1)} MB)`;
+                el.textContent = formatBytes(bytes);
               }
             });
           }

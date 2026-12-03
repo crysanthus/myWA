@@ -77,7 +77,7 @@ package_macos_app() {
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleShortVersionString</key>
-  <string>1.0.0</string>
+  <string>1.0.1</string>
   <key>CFBundleVersion</key>
   <string>1</string>
   <key>LSMinimumSystemVersion</key>
@@ -165,6 +165,7 @@ if [[ "$RELEASE_MODE" == "true" ]]; then
   cp install/Install-myWA-Windows.bat install/Uninstall-myWA-Windows.bat install/install-windows.ps1 "$win_stage/"
   cp LICENSE THIRD_PARTY_LICENSES.md "$win_stage/"
   make_zip_dir "$win_stage" "$ROOT_DIR/dist/release/mywa-windows-amd64.zip"
+  cp dist/mywa-windows-amd64.exe "$ROOT_DIR/dist/release/mywa-windows-amd64.exe"
 
   for arch in arm64 amd64; do
     stage="$STAGE_ROOT/macos-$arch"
@@ -177,11 +178,12 @@ if [[ "$RELEASE_MODE" == "true" ]]; then
   done
 
   write_sha256sums dist/release \
-    mywa-linux-amd64.tar.gz \
-    mywa-linux-arm64.tar.gz \
     mywa-windows-amd64.zip \
+    mywa-windows-amd64.exe \
     mywa-macos-arm64.zip \
-    mywa-macos-amd64.zip
+    mywa-macos-amd64.zip \
+    mywa-linux-amd64.tar.gz \
+    mywa-linux-arm64.tar.gz
 
   echo "Release artifacts:"
   ls -lh dist/release/
