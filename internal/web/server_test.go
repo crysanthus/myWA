@@ -410,3 +410,61 @@ func TestStaticAssetsMIMECacheAndCrossBrowserCSS(t *testing.T) {
 		}
 	}
 }
+
+func TestHistoryReturnsRFC3339UTCTimestamps(t *testing.T) {
+	tmp := t.TempDir()
+	store, err := db.Open(filepath.Join(tmp, "mywa.db"))
+	if err != nil {
+		t.Fatalf("open db: %v", err)
+	}
+	defer store.Close()
+
+	if err := store.AddSendLog(context.Background(), db.SendLog{
+		CampaignID:   "cmp-history-test",
+		DateKey:      "2026-12-04",
+		JID:          "15550001234@s.whatsapp.net",
+		DisplayName:  "Alice",
+		RenderedText: "Good morning Alice!",
+		Status:       "sent",
+	}); err != nil {
+		t.Fatalf("AddSendLog: %v", err)
+	}
+
+	mediaDir := filepath.Join(tmp, "media")
+	geminiCli := gemini.NewClient(store, mediaDir)
+	runner := scheduler.NewRunner(nil, store)
+
+	srv, err := NewServer(store, nil, geminiCli, runner, tmp, mediaDir)
+	if err != nil {
+		t.Fatalf("NewServer: %v", err)
+	}
+
+	ts := httptest.NewServer(srv.Handler())
+	defer ts.Close()
+
+	resp, err := http.Get(ts.URL + "/api/history")
+	if err != nil {
+		t.Fatalf("GET /api/history: %v", err)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("GET /api/history status=%d", resp.StatusCode)
+	}
+
+	var payload struct {
+		Logs []db.SendLog `json:"logs"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&payload); err != nil {
+		t.Fatalf("decode history: %v", err)
+	}
+	if len(payload.Logs) != 1 {
+		t.Fatalf("expected 1 history log, got %d", len(payload.Logs))
+	}
+	createdAt := payload.Logs[0].CreatedAt
+	if !strings.HasSuffix(createdAt, "Z") {
+		t.Fatalf("expected RFC3339 UTC created_at ending in Z, got %q", createdAt)
+	}
+	if _, err := time.Parse(time.RFC3339, createdAt); err != nil {
+		t.Fatalf("expected parseable RFC3339 created_at, got %q: %v", createdAt, err)
+	}
+}

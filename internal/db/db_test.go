@@ -5,6 +5,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 )
 
 func TestStoreCRUDAndCSV(t *testing.T) {
@@ -52,6 +53,17 @@ func TestStoreCRUDAndCSV(t *testing.T) {
 	sentToday, err := s.SentTodayJIDs(ctx, "2026-12-03")
 	if err != nil || !sentToday["919876543210@s.whatsapp.net"] {
 		t.Fatalf("expected JID marked sent today, got %+v, err=%v", sentToday, err)
+	}
+
+	logs, err := s.ListSendLogs(ctx, "2026-12-03", "", 10)
+	if err != nil || len(logs) != 1 {
+		t.Fatalf("ListSendLogs got %d logs, err=%v", len(logs), err)
+	}
+	if !strings.HasSuffix(logs[0].CreatedAt, "Z") {
+		t.Fatalf("expected RFC3339 UTC CreatedAt ending in Z, got %q", logs[0].CreatedAt)
+	}
+	if _, err := time.Parse(time.RFC3339, logs[0].CreatedAt); err != nil {
+		t.Fatalf("expected valid RFC3339 CreatedAt, got %q: %v", logs[0].CreatedAt, err)
 	}
 
 	cfg := DefaultSettings()
@@ -129,5 +141,26 @@ func TestSQLiteDSNWindowsAndSpecialPaths(t *testing.T) {
 	defer s.Close()
 	if _, err := s.CreateList(context.Background(), "Test", ""); err != nil {
 		t.Fatalf("CreateList in special path failed: %v", err)
+	}
+}
+
+func TestNormalizeTimestampUTC(t *testing.T) {
+	cases := []struct {
+		in   string
+		want string
+	}{
+		{in: "", want: ""},
+		{in: "   ", want: ""},
+		{in: "2026-12-04 02:48:23", want: "2026-12-04T02:48:23Z"},
+		{in: "2026-12-04 02:48:23.123456", want: "2026-12-04T02:48:23Z"},
+		{in: "2026-12-04T02:48:23", want: "2026-12-04T02:48:23Z"},
+		{in: "2026-12-04T08:18:23+05:30", want: "2026-12-04T02:48:23Z"},
+		{in: "2026-12-04T02:48:23Z", want: "2026-12-04T02:48:23Z"},
+		{in: "not-a-timestamp", want: "not-a-timestamp"},
+	}
+	for _, tc := range cases {
+		if got := normalizeTimestampUTC(tc.in); got != tc.want {
+			t.Fatalf("normalizeTimestampUTC(%q) = %q, want %q", tc.in, got, tc.want)
+		}
 	}
 }

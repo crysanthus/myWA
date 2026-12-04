@@ -907,6 +907,7 @@ func (s *Store) ListSendLogs(ctx context.Context, dateKey, status string, limit 
 			l.ListID = &v
 		}
 		l.HasImage = hasImg == 1
+		l.CreatedAt = normalizeTimestampUTC(l.CreatedAt)
 		out = append(out, l)
 	}
 	return out, rows.Err()
@@ -949,6 +950,22 @@ func (s *Store) SaveComposeState(ctx context.Context, st ComposeState) error {
 		string(raw),
 	)
 	return err
+}
+
+func normalizeTimestampUTC(raw string) string {
+	s := strings.TrimSpace(raw)
+	if s == "" {
+		return ""
+	}
+	if t, err := time.Parse(time.RFC3339Nano, s); err == nil {
+		return t.UTC().Format(time.RFC3339)
+	}
+	for _, layout := range []string{"2006-01-02 15:04:05", "2006-01-02 15:04:05.999999999", "2006-01-02T15:04:05"} {
+		if t, err := time.ParseInLocation(layout, s, time.UTC); err == nil {
+			return t.UTC().Format(time.RFC3339)
+		}
+	}
+	return raw
 }
 
 func maskKey(k string) string {

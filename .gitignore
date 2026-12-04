@@ -9,3 +9,6 @@ dist/
 /mywa
 /mywa.exe
 *.log
+
+.env
+./agent/.env

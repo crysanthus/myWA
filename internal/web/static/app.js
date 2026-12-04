@@ -1198,6 +1198,19 @@
   }
 
   // --- Preview & Start Campaign ---
+  function isCampaignActive(qState = state.queue?.state) {
+    return qState === "running" || qState === "paused" || qState === "scheduled";
+  }
+
+  function syncCampaignActionButtons() {
+    const active = isCampaignActive();
+    const selectedCount = state.previewItems.filter((i) => i.selected).length;
+    const btnPreview = document.getElementById("btn-preview-campaign");
+    const btnStart = document.getElementById("btn-start-campaign");
+    if (btnPreview) btnPreview.disabled = active;
+    if (btnStart) btnStart.disabled = active || selectedCount === 0;
+  }
+
   function getSelectedListIDs() {
     return [...document.querySelectorAll("#compose-lists input:checked")].map((i) => Number(i.value));
   }
@@ -1217,19 +1230,18 @@
   function renderPreviewTable() {
     const listEl = document.getElementById("preview-list");
     const summary = document.getElementById("preview-summary");
-    const btnStart = document.getElementById("btn-start-campaign");
 
     if (state.previewItems.length === 0) {
       listEl.innerHTML = `<p class="muted center wa-preview-empty">No active recipients found in selected lists.</p>`;
       summary.textContent = "0 recipients.";
-      btnStart.disabled = true;
+      syncCampaignActionButtons();
       return;
     }
 
     const selectedCount = state.previewItems.filter((i) => i.selected).length;
     const sentTodayCount = state.previewItems.filter((i) => i.sent_today).length;
     summary.textContent = formatPreviewSummary(selectedCount, state.previewItems.length, sentTodayCount);
-    btnStart.disabled = selectedCount === 0;
+    syncCampaignActionButtons();
 
     const hasMedia = !!state.attachedMedia;
     const timeLabel = previewBubbleTime();
@@ -1260,13 +1272,14 @@
         state.previewItems[idx].selected = cb.checked;
         cb.closest(".wa-preview-item")?.classList.toggle("is-excluded", !cb.checked);
         const count = state.previewItems.filter((i) => i.selected).length;
-        btnStart.disabled = count === 0;
+        syncCampaignActionButtons();
         summary.textContent = formatPreviewSummary(count, state.previewItems.length, sentTodayCount);
       });
     });
   }
 
   document.getElementById("btn-preview-campaign").addEventListener("click", async () => {
+    if (isCampaignActive()) return;
     const listIds = getSelectedListIDs();
     const text = document.getElementById("greeting-text").value;
     if (listIds.length === 0) {
@@ -1309,6 +1322,7 @@
   });
 
   document.getElementById("btn-start-campaign").addEventListener("click", async () => {
+    if (isCampaignActive()) return;
     const chosen = state.previewItems.filter((i) => i.selected).map((i) => ({
       jid: i.jid,
       display_name: i.display_name,
@@ -1341,6 +1355,11 @@
       config.start_at_iso = dt.toISOString();
     }
 
+    const btnPreview = document.getElementById("btn-preview-campaign");
+    const btnStart = document.getElementById("btn-start-campaign");
+    if (btnPreview) btnPreview.disabled = true;
+    if (btnStart) btnStart.disabled = true;
+
     try {
       persistComposeState(true);
       const snap = await api("/api/campaign/start", {
@@ -1357,6 +1376,8 @@
       showToast(snap.state === "scheduled" ? "Campaign scheduled" : "Campaign started");
     } catch (err) {
       showToast(err.message);
+    } finally {
+      syncCampaignActionButtons();
     }
   });
 
@@ -1396,6 +1417,7 @@
 
   function renderQueue(snap) {
     state.queue = snap || { state: "idle", items: [] };
+    syncCampaignActionButtons();
     const card = document.getElementById("live-queue-card");
     const tbody = document.getElementById("queue-tbody");
     const lastSentEl = document.getElementById("queue-last-sent");
@@ -1509,6 +1531,23 @@
   document.getElementById("btn-q-retry").addEventListener("click", () => api("/api/campaign/retry-failed", { method: "POST" }).then(renderQueue).catch((e) => showToast(e.message)));
 
   // --- History ---
+  function formatHistoryTimestamp(raw) {
+    const text = String(raw ?? "").trim();
+    if (!text) return "";
+    const iso = /^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}(?:\.\d+)?$/.test(text)
+      ? text.replace(" ", "T") + "Z"
+      : text;
+    const dt = new Date(iso);
+    if (Number.isNaN(dt.getTime())) return text;
+    const dd = String(dt.getDate()).padStart(2, "0");
+    const mm = String(dt.getMonth() + 1).padStart(2, "0");
+    const yyyy = String(dt.getFullYear()).padStart(4, "0");
+    const hh = String(dt.getHours()).padStart(2, "0");
+    const min = String(dt.getMinutes()).padStart(2, "0");
+    const ss = String(dt.getSeconds()).padStart(2, "0");
+    return `${dd}-${mm}-${yyyy} ${hh}:${min}:${ss}`;
+  }
+
   async function loadHistory() {
     const date = document.getElementById("history-date").value;
     const status = document.getElementById("history-status").value;
@@ -1524,7 +1563,7 @@
     }
     tbody.innerHTML = logs.map((l) => `
       <tr>
-        <td class="mono">${escapeHTML(l.created_at)}</td>
+        <td class="mono"><time datetime="${escapeHTML(l.created_at)}">${escapeHTML(formatHistoryTimestamp(l.created_at))}</time></td>
         <td><strong>${escapeHTML(l.display_name)}</strong><div class="mono muted">${escapeHTML(l.jid)}</div></td>
         <td>${l.rendered_text ? `<div class="wa-rendered">${renderWhatsAppMarkdown(l.rendered_text)}</div>` : ""}</td>
         <td><span class="badge" title="${l.has_image ? "Image attached" : "Text only"}">${iconSVG(l.has_image ? "ic-image" : "ic-message")}</span></td>
