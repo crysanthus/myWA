@@ -399,7 +399,7 @@ a {
 }
 
 .update-dialog {
-  max-width: min(520px, 94vw);
+  max-width: min(440px, 94vw);
 }
 
 .update-dialog-head {
@@ -444,25 +444,8 @@ a {
   font-size: 0.8rem;
 }
 
-.update-release-name {
+.update-msg {
   margin: 0.75rem 0 0;
-  font-weight: 600;
-}
-
-.update-notes {
-  margin: 0.65rem 0 0;
-  padding: 0.7rem 0.85rem;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background-color: var(--surface-2);
-  color: var(--text);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.8rem;
-  line-height: 1.45;
-  max-height: 220px;
-  overflow: auto;
-  white-space: pre-wrap;
-  word-break: break-word;
 }
 
 /* Tabs */

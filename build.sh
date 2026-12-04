@@ -30,7 +30,7 @@ if [[ ! -f cmd/mywa/rsrc_windows_amd64.syso || assets/icons/mywa.ico -nt cmd/myw
   go run github.com/akavel/rsrc@latest -ico assets/icons/mywa.ico -arch amd64 -o cmd/mywa/rsrc_windows_amd64.syso
 fi
 
-APP_VERSION="1.2.1"
+APP_VERSION="1.2.2"
 LDFLAGS="-s -w -X mywa/internal/version.Current=$APP_VERSION"
 
 echo "Building mywa-linux-amd64..."

@@ -1757,21 +1757,8 @@
     pubEl.textContent = pubText ? `Released ${pubText}` : "";
     pubEl.hidden = !pubText;
 
-    const nameEl = document.getElementById("update-release-name");
-    const relName = (info.release_name || "").trim();
-    nameEl.textContent = relName;
-    nameEl.hidden = !relName;
-
-    const notesEl = document.getElementById("update-release-notes");
-    const notes = (info.release_notes || "").trim();
-    notesEl.textContent = notes;
-    notesEl.hidden = !notes;
-
     const linkEl = document.getElementById("update-download-link");
-    const url = typeof info.release_url === "string" && info.release_url.startsWith("https://")
-      ? info.release_url
-      : "https://github.com/crysanthus/myWA/releases/latest";
-    linkEl.href = url;
+    linkEl.href = "https://crysanthus.github.io/myWA/#download";
   }
 
   document.getElementById("btn-update-info").addEventListener("click", () => {

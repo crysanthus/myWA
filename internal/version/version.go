@@ -12,13 +12,13 @@ import (
 )
 
 // Current holds the running application version (overridden at build time via -ldflags).
-var Current = "1.2.1"
+var Current = "1.2.2"
 
 const (
 	// DefaultReleaseAPIURL is the GitHub API endpoint for the latest myWA release.
 	DefaultReleaseAPIURL = "https://api.github.com/repos/crysanthus/myWA/releases/latest"
-	// DefaultReleasePageURL is the fallback human-facing releases page.
-	DefaultReleasePageURL = "https://github.com/crysanthus/myWA/releases/latest"
+	// DefaultReleasePageURL is the myWA website download page.
+	DefaultReleasePageURL = "https://crysanthus.github.io/myWA/#download"
 
 	defaultSuccessTTL = 6 * time.Hour
 	defaultFailureTTL = 15 * time.Minute
@@ -214,18 +214,13 @@ func (c *Checker) fetch(ctx context.Context) (UpdateInfo, time.Duration) {
 	}
 
 	latest := Normalize(rel.TagName)
-	releaseURL := strings.TrimSpace(rel.HTMLURL)
-	if !strings.HasPrefix(releaseURL, "https://") {
-		releaseURL = DefaultReleasePageURL
-	}
-
 	notes := truncateRunes(strings.TrimSpace(rel.Body), maxReleaseNotes)
 
 	return UpdateInfo{
 		CurrentVersion:  c.current,
 		LatestVersion:   latest,
 		UpdateAvailable: IsNewer(rel.TagName, c.current),
-		ReleaseURL:      releaseURL,
+		ReleaseURL:      DefaultReleasePageURL,
 		ReleaseName:     strings.TrimSpace(rel.Name),
 		ReleaseNotes:    notes,
 		PublishedAt:     strings.TrimSpace(rel.PublishedAt),

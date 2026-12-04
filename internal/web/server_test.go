@@ -518,7 +518,7 @@ func TestUpdateCheckEndpoint(t *testing.T) {
 	if resp.StatusCode != http.StatusOK || !got.UpdateAvailable || got.CurrentVersion != "1.1.0" || got.LatestVersion != "1.2.0" {
 		t.Fatalf("unexpected /api/update response: status=%d info=%+v", resp.StatusCode, got)
 	}
-	if got.ReleaseURL != "https://github.com/crysanthus/myWA/releases/tag/v1.2.0" || got.ReleaseNotes != "New update features" {
+	if got.ReleaseURL != version.DefaultReleasePageURL || got.ReleaseNotes != "New update features" {
 		t.Fatalf("unexpected release metadata: %+v", got)
 	}
 

@@ -74,8 +74,8 @@ func TestCheckerDetectsNewerAndCaches(t *testing.T) {
 	if !info.UpdateAvailable || info.LatestVersion != "1.2.0" || info.CurrentVersion != "1.1.0" {
 		t.Fatalf("unexpected UpdateInfo: %+v", info)
 	}
-	if info.ReleaseURL != "https://github.com/crysanthus/myWA/releases/tag/v1.2.0" {
-		t.Fatalf("unexpected ReleaseURL: %q", info.ReleaseURL)
+	if info.ReleaseURL != DefaultReleasePageURL {
+		t.Fatalf("expected ReleaseURL %q, got %q", DefaultReleasePageURL, info.ReleaseURL)
 	}
 
 	// Second call within TTL must hit in-memory cache.

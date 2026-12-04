@@ -797,12 +797,12 @@
     <p class="muted brochure-foot">&copy; 2026 Crysanthus (<code>crysanthus@gmail.com</code>) · MIT License</p>
   </dialog>
 
-  <!-- NATIVE MODAL: NEW VERSION AVAILABLE -->
+  <!-- NATIVE MODAL: UPDATE AVAILABLE -->
   <dialog id="update-dialog" closedby="any" aria-labelledby="update-dialog-title" class="update-dialog">
     <div class="update-dialog-head">
       <div class="update-dialog-title-wrap">
         <svg class="ic" aria-hidden="true"><use href="#ic-info"/></svg>
-        <h1 id="update-dialog-title">New Version Available</h1>
+        <h1 id="update-dialog-title">Update Available</h1>
       </div>
       <form method="dialog">
         <button type="submit" value="close" class="btn btn-icon btn-ghost" aria-label="Close update details" title="Close" autofocus>
@@ -816,13 +816,12 @@
       <span>Latest: <strong class="badge badge-sent mono">v<span id="update-latest-ver"></span></strong></span>
       <span id="update-published-at" class="muted"></span>
     </div>
-    <p id="update-release-name" class="update-release-name" hidden></p>
-    <pre id="update-release-notes" class="update-notes" hidden></pre>
+    <p class="muted update-msg">A newer version of myWA is available to download.</p>
     <div class="dialog-actions">
       <form method="dialog">
         <button type="submit" value="close" class="btn">Close</button>
       </form>
-      <a id="update-download-link" href="https://github.com/crysanthus/myWA/releases/latest" target="_blank" rel="noreferrer" class="btn btn-primary">
+      <a id="update-download-link" href="https://crysanthus.github.io/myWA/#download" target="_blank" rel="noreferrer" class="btn btn-primary">
         <svg class="ic" aria-hidden="true"><use href="#ic-download"/></svg>
         Download Update
       </a>
