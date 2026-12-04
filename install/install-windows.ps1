@@ -40,32 +40,38 @@ if ($Uninstall) {
     exit 0
 }
 
-$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+$ScriptDir = if ($PSScriptRoot) { $PSScriptRoot } elseif ($MyInvocation.MyCommand.Path) { Split-Path -Parent $MyInvocation.MyCommand.Path } else { (Get-Location).Path }
+$CurrDir = (Get-Location).Path
 $Candidates = @(
-    (Join-Path $ScriptDir "..\dist\mywa-windows-amd64.exe"),
+    (Join-Path $CurrDir "mywa-windows-amd64.exe"),
     (Join-Path $ScriptDir "mywa-windows-amd64.exe"),
+    (Join-Path $ScriptDir "..\dist\mywa-windows-amd64.exe"),
+    (Join-Path $CurrDir "myWA.exe"),
     (Join-Path $ScriptDir "myWA.exe")
 )
 
-$SourceExe = $Candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+$SourceExe = $Candidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
 if (-not $SourceExe) {
-    throw "Could not find mywa-windows-amd64.exe next to this script or in ..\dist\"
+    throw "Could not find mywa-windows-amd64.exe in current folder, next to this script, or in ..\dist\"
 }
 
 Stop-MyWA
 
 New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
-Copy-Item -Force $SourceExe $TargetExe
-Unblock-File -Path $TargetExe -ErrorAction SilentlyContinue
+Copy-Item -Force -LiteralPath $SourceExe -Destination $TargetExe
+Unblock-File -LiteralPath $TargetExe -ErrorAction SilentlyContinue
 
 foreach ($helper in @("install-windows.ps1", "Uninstall-myWA-Windows.bat")) {
     $srcHelper = Join-Path $ScriptDir $helper
-    if (Test-Path $srcHelper) {
+    if (-not (Test-Path -LiteralPath $srcHelper)) {
+        $srcHelper = Join-Path $CurrDir $helper
+    }
+    if (Test-Path -LiteralPath $srcHelper) {
         $dstHelper = Join-Path $InstallDir $helper
         if ($srcHelper -ne $dstHelper) {
-            Copy-Item -Force $srcHelper $dstHelper
+            Copy-Item -Force -LiteralPath $srcHelper -Destination $dstHelper
         }
-        Unblock-File -Path $dstHelper -ErrorAction SilentlyContinue
+        Unblock-File -LiteralPath $dstHelper -ErrorAction SilentlyContinue
     }
 }
 
@@ -81,7 +87,7 @@ foreach ($LnkPath in @($StartMenuShortcut, $DesktopShortcut)) {
 
 New-Item -Path $UninstallRegKey -Force | Out-Null
 Set-ItemProperty -Path $UninstallRegKey -Name "DisplayName" -Value "myWA"
-Set-ItemProperty -Path $UninstallRegKey -Name "DisplayVersion" -Value "1.2.0"
+Set-ItemProperty -Path $UninstallRegKey -Name "DisplayVersion" -Value "1.2.1"
 Set-ItemProperty -Path $UninstallRegKey -Name "Publisher" -Value "Crysanthus Silva"
 Set-ItemProperty -Path $UninstallRegKey -Name "InstallLocation" -Value $InstallDir
 Set-ItemProperty -Path $UninstallRegKey -Name "DisplayIcon" -Value "$TargetExe,0"
