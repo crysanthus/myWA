@@ -30,7 +30,8 @@ if [[ ! -f cmd/mywa/rsrc_windows_amd64.syso || assets/icons/mywa.ico -nt cmd/myw
   go run github.com/akavel/rsrc@latest -ico assets/icons/mywa.ico -arch amd64 -o cmd/mywa/rsrc_windows_amd64.syso
 fi
 
-LDFLAGS="-s -w"
+APP_VERSION="1.2.0"
+LDFLAGS="-s -w -X mywa/internal/version.Current=$APP_VERSION"
 
 echo "Building mywa-linux-amd64..."
 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="$LDFLAGS" -o dist/mywa-linux-amd64 ./cmd/mywa
@@ -55,7 +56,7 @@ package_macos_app() {
   cp "$bin_path" "$app_dir/Contents/MacOS/myWA"
   chmod +x "$app_dir/Contents/MacOS/myWA"
   cp assets/icons/AppIcon.icns "$app_dir/Contents/Resources/AppIcon.icns"
-  cat > "$app_dir/Contents/Info.plist" <<'PLIST'
+  cat > "$app_dir/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
@@ -77,7 +78,7 @@ package_macos_app() {
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleShortVersionString</key>
-  <string>1.1.0</string>
+  <string>${APP_VERSION}</string>
   <key>CFBundleVersion</key>
   <string>1</string>
   <key>LSMinimumSystemVersion</key>

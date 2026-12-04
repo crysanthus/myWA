@@ -17,6 +17,7 @@
     previewItems: [],
     wa: { status: "disconnected" },
     queue: { state: "idle", items: [] },
+    updateInfo: null,
     listDialogMode: { type: "create", id: null },
     listsSort: localStorage.getItem("mywa-lists-sort") || "name-asc",
     membersSort: localStorage.getItem("mywa-members-sort") || "name-asc",
@@ -253,6 +254,7 @@
   function renderWAState(wa) {
     state.wa = wa || { status: "disconnected" };
     const pill = document.getElementById("wa-pill");
+    const pillAvatar = document.getElementById("wa-pill-avatar");
     const pillText = document.getElementById("wa-pill-text");
     const badge = document.getElementById("settings-wa-badge");
     const msg = document.getElementById("settings-wa-msg");
@@ -266,7 +268,18 @@
     msg.textContent = state.wa.message || "";
 
     if (state.wa.status === "connected") {
-      pillText.textContent = state.wa.push_name ? `Connected (${state.wa.push_name})` : "Connected";
+      const name = (state.wa.push_name || "").trim();
+      const jid = state.wa.account_jid || "";
+      const avatarKey = `${jid}|${name}`;
+      pillText.textContent = name || "Connected";
+      pill.setAttribute("title", name ? `Connected as ${name} — click to open pairing` : "Connected to WhatsApp — click to open pairing");
+      pill.setAttribute("aria-label", name ? `${name} — Connected to WhatsApp` : "Connected to WhatsApp");
+      if (pillAvatar.dataset.avatarKey !== avatarKey) {
+        if (jid) state.failedAvatars.delete(jid);
+        pillAvatar.innerHTML = renderAvatar(jid, name || "WA", false, true);
+        pillAvatar.dataset.avatarKey = avatarKey;
+      }
+      pillAvatar.hidden = false;
       qrBox.hidden = true;
       pairedBox.hidden = false;
       banner.hidden = true;
@@ -275,31 +288,38 @@
       document.getElementById("btn-wa-connect").hidden = true;
       document.getElementById("btn-wa-disconnect").hidden = false;
       document.getElementById("btn-wa-logout").hidden = false;
-    } else if (state.wa.status === "qr" && state.wa.qr_base64) {
-      pillText.textContent = "Scan QR to Pair";
-      qrImg.src = state.wa.qr_base64;
-      qrBox.hidden = false;
-      pairedBox.hidden = true;
-      banner.hidden = false;
-      document.getElementById("btn-wa-connect").hidden = true;
-      document.getElementById("btn-wa-disconnect").hidden = false;
-      document.getElementById("btn-wa-logout").hidden = false;
-    } else if (state.wa.status === "connecting") {
-      pillText.textContent = "Connecting...";
-      qrBox.hidden = true;
-      pairedBox.hidden = true;
-      banner.hidden = false;
-      document.getElementById("btn-wa-connect").hidden = true;
-      document.getElementById("btn-wa-disconnect").hidden = false;
-      document.getElementById("btn-wa-logout").hidden = true;
     } else {
-      pillText.textContent = "Disconnected";
-      qrBox.hidden = true;
-      pairedBox.hidden = true;
-      banner.hidden = false;
-      document.getElementById("btn-wa-connect").hidden = false;
-      document.getElementById("btn-wa-disconnect").hidden = true;
-      document.getElementById("btn-wa-logout").hidden = false;
+      pillAvatar.hidden = true;
+      pillAvatar.innerHTML = "";
+      pillAvatar.dataset.avatarKey = "";
+      pill.removeAttribute("aria-label");
+      pill.setAttribute("title", "WhatsApp connection status — click to open pairing");
+      if (state.wa.status === "qr" && state.wa.qr_base64) {
+        pillText.textContent = "Scan QR to Pair";
+        qrImg.src = state.wa.qr_base64;
+        qrBox.hidden = false;
+        pairedBox.hidden = true;
+        banner.hidden = false;
+        document.getElementById("btn-wa-connect").hidden = true;
+        document.getElementById("btn-wa-disconnect").hidden = false;
+        document.getElementById("btn-wa-logout").hidden = false;
+      } else if (state.wa.status === "connecting") {
+        pillText.textContent = "Connecting...";
+        qrBox.hidden = true;
+        pairedBox.hidden = true;
+        banner.hidden = false;
+        document.getElementById("btn-wa-connect").hidden = true;
+        document.getElementById("btn-wa-disconnect").hidden = false;
+        document.getElementById("btn-wa-logout").hidden = true;
+      } else {
+        pillText.textContent = "Disconnected";
+        qrBox.hidden = true;
+        pairedBox.hidden = true;
+        banner.hidden = false;
+        document.getElementById("btn-wa-connect").hidden = false;
+        document.getElementById("btn-wa-disconnect").hidden = true;
+        document.getElementById("btn-wa-logout").hidden = false;
+      }
     }
   }
 
@@ -1716,6 +1736,60 @@
     document.getElementById("help-dialog").showModal();
   });
 
+  // --- Version Update Notification ---
+  function renderUpdateInfo(info) {
+    state.updateInfo = info || null;
+    const btn = document.getElementById("btn-update-info");
+    if (!btn) return;
+    if (!info || !info.update_available || !info.latest_version) {
+      btn.hidden = true;
+      return;
+    }
+    btn.hidden = false;
+    btn.setAttribute("aria-label", `Update available: v${info.latest_version}`);
+    btn.setAttribute("title", `New version v${info.latest_version} available — click for details`);
+
+    document.getElementById("update-current-ver").textContent = info.current_version || "";
+    document.getElementById("update-latest-ver").textContent = info.latest_version;
+
+    const pubEl = document.getElementById("update-published-at");
+    const pubText = info.published_at ? formatHistoryTimestamp(info.published_at) : "";
+    pubEl.textContent = pubText ? `Released ${pubText}` : "";
+    pubEl.hidden = !pubText;
+
+    const nameEl = document.getElementById("update-release-name");
+    const relName = (info.release_name || "").trim();
+    nameEl.textContent = relName;
+    nameEl.hidden = !relName;
+
+    const notesEl = document.getElementById("update-release-notes");
+    const notes = (info.release_notes || "").trim();
+    notesEl.textContent = notes;
+    notesEl.hidden = !notes;
+
+    const linkEl = document.getElementById("update-download-link");
+    const url = typeof info.release_url === "string" && info.release_url.startsWith("https://")
+      ? info.release_url
+      : "https://github.com/crysanthus/myWA/releases/latest";
+    linkEl.href = url;
+  }
+
+  document.getElementById("btn-update-info").addEventListener("click", () => {
+    const btn = document.getElementById("btn-update-info");
+    btn.classList.add("is-seen");
+    if (!("commandForElement" in HTMLButtonElement.prototype)) {
+      const dlg = document.getElementById("update-dialog");
+      if (dlg && !dlg.open) dlg.showModal();
+    }
+  });
+
+  async function checkForUpdates() {
+    try {
+      const info = await api("/api/update");
+      renderUpdateInfo(info);
+    } catch (_) {}
+  }
+
   // --- WhatsApp Protocol Trace Viewer (Settings) ---
   const traceDetailsEl = document.getElementById("wa-trace-details");
   const traceLevelSelectEl = document.getElementById("trace-level-select");
@@ -1930,6 +2004,7 @@
       applyComposeState(composeState);
       state.composeHydrated = true;
       connectSSE();
+      checkForUpdates();
     } catch (err) {
       showToast("Failed to initialize: " + err.message);
     }

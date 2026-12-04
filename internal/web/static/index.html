@@ -68,6 +68,7 @@
     <symbol id="ic-quote" viewBox="0 0 24 24"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></symbol>
     <symbol id="ic-bullets" viewBox="0 0 24 24"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></symbol>
     <symbol id="ic-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
   </svg>
 
   <div class="app-shell">
@@ -81,8 +82,15 @@
       </div>
       <div class="topbar-status">
         <button type="button" id="wa-pill" class="status-pill status-disconnected" title="WhatsApp connection status — click to open pairing">
+          <span id="wa-pill-avatar" class="status-pill-avatar" hidden></span>
           <span class="dot" aria-hidden="true"></span>
           <span id="wa-pill-text">Disconnected</span>
+        </button>
+        <button type="button" id="btn-update-info" class="update-pill" commandfor="update-dialog" command="show-modal" title="New version available — click for details" hidden>
+          <span class="update-flash" aria-hidden="true">
+            <svg class="ic" aria-hidden="true"><use href="#ic-info"/></svg>
+          </span>
+          <span id="update-pill-text">Update</span>
         </button>
         <button type="button" id="btn-open-help" class="btn btn-icon btn-ghost" aria-label="Open myWA Help Brochure" title="Help Brochure &amp; Quick Guide">
           <svg class="ic" aria-hidden="true"><use href="#ic-help"/></svg>
@@ -787,6 +795,38 @@
       </a>
     </div>
     <p class="muted brochure-foot">&copy; 2026 Crysanthus (<code>crysanthus@gmail.com</code>) · MIT License</p>
+  </dialog>
+
+  <!-- NATIVE MODAL: NEW VERSION AVAILABLE -->
+  <dialog id="update-dialog" closedby="any" aria-labelledby="update-dialog-title" class="update-dialog">
+    <div class="update-dialog-head">
+      <div class="update-dialog-title-wrap">
+        <svg class="ic" aria-hidden="true"><use href="#ic-info"/></svg>
+        <h1 id="update-dialog-title">New Version Available</h1>
+      </div>
+      <form method="dialog">
+        <button type="submit" value="close" class="btn btn-icon btn-ghost" aria-label="Close update details" title="Close" autofocus>
+          <svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg>
+        </button>
+      </form>
+    </div>
+    <div class="update-versions">
+      <span>Current: <strong class="mono">v<span id="update-current-ver"></span></strong></span>
+      <span aria-hidden="true">&rarr;</span>
+      <span>Latest: <strong class="badge badge-sent mono">v<span id="update-latest-ver"></span></strong></span>
+      <span id="update-published-at" class="muted"></span>
+    </div>
+    <p id="update-release-name" class="update-release-name" hidden></p>
+    <pre id="update-release-notes" class="update-notes" hidden></pre>
+    <div class="dialog-actions">
+      <form method="dialog">
+        <button type="submit" value="close" class="btn">Close</button>
+      </form>
+      <a id="update-download-link" href="https://github.com/crysanthus/myWA/releases/latest" target="_blank" rel="noreferrer" class="btn btn-primary">
+        <svg class="ic" aria-hidden="true"><use href="#ic-download"/></svg>
+        Download Update
+      </a>
+    </div>
   </dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>

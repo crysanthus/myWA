@@ -24,6 +24,7 @@ import (
 	"mywa/internal/gemini"
 	"mywa/internal/scheduler"
 	"mywa/internal/template"
+	"mywa/internal/version"
 	"mywa/internal/wa"
 )
 
@@ -32,11 +33,12 @@ var staticFS embed.FS
 
 // Server serves the embedded Web UI and localhost API endpoints.
 type Server struct {
-	store     *db.Store
-	waMgr     *wa.Manager
-	geminiCli *gemini.Client
-	runner    *scheduler.Runner
-	dataDir   string
+	store         *db.Store
+	waMgr         *wa.Manager
+	geminiCli     *gemini.Client
+	runner        *scheduler.Runner
+	updateChecker *version.Checker
+	dataDir       string
 	mediaDir  string
 	csrfToken string
 	mux       *http.ServeMux
@@ -67,11 +69,12 @@ func NewServer(store *db.Store, waMgr *wa.Manager, geminiCli *gemini.Client, run
 	injectedIndex := bytes.Replace(rawIndex, []byte("__MYWA_CSRF_TOKEN__"), []byte(csrf), 1)
 
 	s := &Server{
-		store:      store,
-		waMgr:      waMgr,
-		geminiCli:  geminiCli,
-		runner:     runner,
-		dataDir:    dataDir,
+		store:         store,
+		waMgr:         waMgr,
+		geminiCli:     geminiCli,
+		runner:        runner,
+		updateChecker: version.NewChecker(version.Current),
+		dataDir:       dataDir,
 		mediaDir:   mediaDir,
 		csrfToken:  csrf,
 		mux:        http.NewServeMux(),
@@ -81,6 +84,13 @@ func NewServer(store *db.Store, waMgr *wa.Manager, geminiCli *gemini.Client, run
 	}
 	s.routes()
 	return s, nil
+}
+
+// SetUpdateChecker overrides the release update checker (used in tests).
+func (s *Server) SetUpdateChecker(c *version.Checker) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.updateChecker = c
 }
 
 // SetShutdownHook configures process shutdown when triggered explicitly or when all tabs close.
@@ -151,6 +161,7 @@ func (s *Server) routes() {
 
 	s.mux.HandleFunc("GET /api/events", s.handleSSE)
 	s.mux.HandleFunc("GET /api/status", s.handleStatus)
+	s.mux.HandleFunc("GET /api/update", s.handleUpdateCheck)
 
 	s.mux.HandleFunc("POST /api/wa/connect", s.handleWAConnect)
 	s.mux.HandleFunc("POST /api/wa/disconnect", s.handleWADisconnect)
@@ -320,7 +331,19 @@ func (s *Server) handleStatus(w http.ResponseWriter, r *http.Request) {
 		"queue":    s.runner.Snapshot(),
 		"data_dir": s.dataDir,
 		"today":    time.Now().Format("2006-01-02"),
+		"version":  version.Current,
 	})
+}
+
+func (s *Server) handleUpdateCheck(w http.ResponseWriter, r *http.Request) {
+	s.mu.Lock()
+	checker := s.updateChecker
+	s.mu.Unlock()
+	if checker == nil {
+		writeJSON(w, http.StatusOK, version.UpdateInfo{CurrentVersion: version.Normalize(version.Current)})
+		return
+	}
+	writeJSON(w, http.StatusOK, checker.Check(r.Context()))
 }
 
 func (s *Server) handleWAConnect(w http.ResponseWriter, r *http.Request) {

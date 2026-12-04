@@ -16,6 +16,7 @@ import (
 	"mywa/internal/db"
 	"mywa/internal/gemini"
 	"mywa/internal/scheduler"
+	"mywa/internal/version"
 	"mywa/internal/wa"
 )
 
@@ -466,5 +467,74 @@ func TestHistoryReturnsRFC3339UTCTimestamps(t *testing.T) {
 	}
 	if _, err := time.Parse(time.RFC3339, createdAt); err != nil {
 		t.Fatalf("expected parseable RFC3339 created_at, got %q: %v", createdAt, err)
+	}
+}
+
+func TestUpdateCheckEndpoint(t *testing.T) {
+	mockRelease := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"tag_name":     "v1.2.0",
+			"name":         "myWA v1.2.0",
+			"body":         "New update features",
+			"html_url":     "https://github.com/crysanthus/myWA/releases/tag/v1.2.0",
+			"published_at": "2026-12-05T08:00:00Z",
+			"draft":        false,
+			"prerelease":   false,
+		})
+	}))
+	defer mockRelease.Close()
+
+	tmp := t.TempDir()
+	store, err := db.Open(filepath.Join(tmp, "mywa.db"))
+	if err != nil {
+		t.Fatalf("open db: %v", err)
+	}
+	defer store.Close()
+
+	mediaDir := filepath.Join(tmp, "media")
+	geminiCli := gemini.NewClient(store, mediaDir)
+	runner := scheduler.NewRunner(nil, store)
+
+	srv, err := NewServer(store, nil, geminiCli, runner, tmp, mediaDir)
+	if err != nil {
+		t.Fatalf("NewServer: %v", err)
+	}
+	srv.SetUpdateChecker(version.NewCheckerWithURL("1.1.0", mockRelease.URL, mockRelease.Client()))
+
+	ts := httptest.NewServer(srv.Handler())
+	defer ts.Close()
+
+	resp, err := http.Get(ts.URL + "/api/update")
+	if err != nil {
+		t.Fatalf("GET /api/update: %v", err)
+	}
+	var got version.UpdateInfo
+	if err := json.NewDecoder(resp.Body).Decode(&got); err != nil {
+		resp.Body.Close()
+		t.Fatalf("decode update info: %v", err)
+	}
+	resp.Body.Close()
+	if resp.StatusCode != http.StatusOK || !got.UpdateAvailable || got.CurrentVersion != "1.1.0" || got.LatestVersion != "1.2.0" {
+		t.Fatalf("unexpected /api/update response: status=%d info=%+v", resp.StatusCode, got)
+	}
+	if got.ReleaseURL != "https://github.com/crysanthus/myWA/releases/tag/v1.2.0" || got.ReleaseNotes != "New update features" {
+		t.Fatalf("unexpected release metadata: %+v", got)
+	}
+
+	// Same version as latest should report update_available: false.
+	srv.SetUpdateChecker(version.NewCheckerWithURL("1.2.0", mockRelease.URL, mockRelease.Client()))
+	resp2, err := http.Get(ts.URL + "/api/update")
+	if err != nil {
+		t.Fatalf("GET /api/update (same version): %v", err)
+	}
+	var got2 version.UpdateInfo
+	if err := json.NewDecoder(resp2.Body).Decode(&got2); err != nil {
+		resp2.Body.Close()
+		t.Fatalf("decode update info 2: %v", err)
+	}
+	resp2.Body.Close()
+	if resp2.StatusCode != http.StatusOK || got2.UpdateAvailable || got2.LatestVersion != "1.2.0" {
+		t.Fatalf("expected update_available=false when current==latest, got status=%d info=%+v", resp2.StatusCode, got2)
 	}
 }
