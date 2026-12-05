@@ -87,7 +87,7 @@ foreach ($LnkPath in @($StartMenuShortcut, $DesktopShortcut)) {
 
 New-Item -Path $UninstallRegKey -Force | Out-Null
 Set-ItemProperty -Path $UninstallRegKey -Name "DisplayName" -Value "myWA"
-Set-ItemProperty -Path $UninstallRegKey -Name "DisplayVersion" -Value "1.2.2"
+Set-ItemProperty -Path $UninstallRegKey -Name "DisplayVersion" -Value "1.2.3"
 Set-ItemProperty -Path $UninstallRegKey -Name "Publisher" -Value "Crysanthus Silva"
 Set-ItemProperty -Path $UninstallRegKey -Name "InstallLocation" -Value $InstallDir
 Set-ItemProperty -Path $UninstallRegKey -Name "DisplayIcon" -Value "$TargetExe,0"

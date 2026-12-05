@@ -12,7 +12,7 @@ import (
 )
 
 // Current holds the running application version (overridden at build time via -ldflags).
-var Current = "1.2.2"
+var Current = "1.2.3"
 
 const (
 	// DefaultReleaseAPIURL is the GitHub API endpoint for the latest myWA release.
